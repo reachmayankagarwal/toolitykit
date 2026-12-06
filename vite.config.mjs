@@ -8,6 +8,9 @@ import { babel } from '@rollup/plugin-babel';
 
 function commitSha() {
 	if (process.env.DT_COMMIT_SHA) return process.env.DT_COMMIT_SHA;
+	// Vercel builds have no .git directory
+	if (process.env.VERCEL_GIT_COMMIT_SHA)
+		return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
 	try {
 		return execSync('git rev-parse --short HEAD', {
 			stdio: ['ignore', 'pipe', 'ignore'],

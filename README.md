@@ -34,7 +34,7 @@ npm run asset-check    # no restricted art, fonts or models in the tree
 
 `npm run build:static` writes a static site to `dist/`, with a prerendered page and share card per tool. Set `SITE_ORIGIN` to your public URL first so share cards and canonical links point at it.
 
-`dist/` can be served by any static host. `wrangler.jsonc` deploys it to Cloudflare Workers static assets, and the `Dockerfile` serves it with a small web server. CI deploys previews for pull requests and production from `main` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set.
+`dist/` can be served by any static host. The live site is built and hosted by Vercel (`vercel.json`), with a preview for every branch and pull request. `wrangler.jsonc` and the `Dockerfile` are there if you prefer Cloudflare Workers or a container.
 
 # Included Tools
 
