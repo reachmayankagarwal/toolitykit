@@ -3,22 +3,17 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { serve } from './static-server.mjs';
-import { renderPng, toolCard, siteCard, canonCard } from './og.mjs';
+import { renderPng, toolCard, siteCard } from './og.mjs';
+import { SITE_ORIGIN as ORIGIN } from './site.mjs';
 
 const CHROME =
 	process.env.CHROME_PATH ??
 	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const ORIGIN = 'https://delphi.tools';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = process.argv[2] ?? join(root, 'dist');
 
 // node strips typescript
-const { allTools, CANON_KIT_ID } = await import('../app/lib/tools.ts');
-const { docsPages } = await import('../app/lib/canon-docs.ts');
-
-const canonKit = allTools.find((t) => t.id === CANON_KIT_ID);
-
-const canonCardAlt = "A share card for Delphi's Canon UI Kit on delphitools";
+const { allTools } = await import('../app/lib/tools.ts');
 
 const toolRoutes = allTools.filter(
 	(t) => !t.external && t.href.startsWith('/tools/'),
@@ -32,7 +27,7 @@ function headFor({ title, description, url, image, imageAlt }) {
 		`<title>${esc(title)}</title>`,
 		`<meta name="description" content="${esc(description)}">`,
 		`<meta property="og:type" content="website">`,
-		`<meta property="og:site_name" content="delphitools">`,
+		`<meta property="og:site_name" content="Toolitykit">`,
 		`<meta property="og:title" content="${esc(title)}">`,
 		`<meta property="og:description" content="${esc(description)}">`,
 		`<meta property="og:url" content="${ORIGIN}${url === '/' ? '' : url}">`,
@@ -92,19 +87,19 @@ async function boot(url, evaluate) {
 const routes = [
 	{
 		url: '/',
-		title: 'delphitools — digital indie toolkit',
+		title: 'Toolitykit: free tools that run in your browser',
 		description:
-			'A collection of small, low stakes and low effort tools. No logins, no registration, no data collection. Everything runs locally in your browser.',
+			'Free tools for files, images, PDFs, colour, text and code. No logins, no uploads, no data collection. Everything runs locally in your browser.',
 		image: '/og.png',
-		imageAlt: 'delphitools hero image',
+		imageAlt: 'The Toolitykit share card',
 		card: siteCard(),
 	},
 	...toolRoutes.map((t) => ({
 		url: `/tools/${t.id}`,
-		title: `${t.name} - delphitools`,
+		title: `${t.name} - Toolitykit`,
 		description: t.description,
 		image: `/tools/${t.id}/og.png`,
-		imageAlt: 'A share card for a free tool on delphitools',
+		imageAlt: 'A share card for a free tool on Toolitykit',
 		card: toolCard(t.name),
 	})),
 	{
@@ -114,7 +109,7 @@ const routes = [
 			allTools.find((t) => t.id === 'substrata')
 				?.description ?? '',
 		image: '/editor/og.png',
-		imageAlt: 'A share card for Substrata, the delphitools image editor',
+		imageAlt: 'A share card for Substrata, the Toolitykit image editor',
 		card: toolCard('Substrata'),
 	},
 	{
@@ -124,27 +119,9 @@ const routes = [
 			allTools.find((t) => t.id === 'errata')?.description ??
 			'',
 		image: '/errata/og.png',
-		imageAlt: 'A share card for Errata, the delphitools document editor',
+		imageAlt: 'A share card for Errata, the Toolitykit document editor',
 		card: toolCard('Errata'),
 	},
-	...docsPages.map((page) => ({
-		url: page.url,
-		title:
-			page.kind === 'overview'
-				? canonKit.name
-				: `${page.heading} - ${canonKit.name}`,
-		description: canonKit.description,
-		image: `${page.url}/og.png`,
-		imageAlt: canonCardAlt,
-		// bare titles need kind
-		card: canonCard(
-			page.kind === 'overview'
-				? 'Canon'
-				: ['pattern', 'screen'].includes(page.kind)
-					? `${page.heading} ${page.kind}`
-					: page.heading,
-		),
-	})),
 ];
 
 let written = 0;
@@ -188,11 +165,11 @@ for (const route of routes) {
 		withHead(
 			shell,
 			headFor({
-				title: '404 — delphitools',
+				title: '404 - Toolitykit',
 				description: 'File not found',
 				url: '/404',
 				image: '/og.png',
-				imageAlt: 'delphitools hero image',
+				imageAlt: 'The Toolitykit share card',
 			}),
 		),
 	);

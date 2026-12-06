@@ -238,8 +238,8 @@ export default class ErrataMenu extends Component<Signature> {
 				/>
 				<Cell
 					class="sub-pg-back"
-					@label="Back to delphitools"
-					@text="Back to delphitools"
+					@label="Back to Toolitykit"
+					@text="Back to Toolitykit"
 					@icon="arrow-left"
 					@onClick={{this.leave}}
 				/>

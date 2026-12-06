@@ -127,13 +127,13 @@ export default class Sheets extends Component<{ Args: { phone: boolean } }> {
 					</p>
 					<LinkTo
 						@route="index"
-					>delphitools</LinkTo>
+					>Toolitykit</LinkTo>
 				</div>
 			</Frame>
 			<Frame
 				class="sub-pg-dialog is-wide"
 				@open={{this.is "about-delphitools"}}
-				@title="About delphitools"
+				@title="About Toolitykit"
 				@onClose={{this.closeIf "about-delphitools"}}
 			>
 				<div class="sub-pg-about"><AboutDelphitoolsBody

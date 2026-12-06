@@ -15,7 +15,7 @@ import { launch, visit, check, finish, sleep } from './harness.mjs';
 const IMAGE = join(
 	dirname(fileURLToPath(import.meta.url)),
 	'../..',
-	'public/delphi.png',
+	'public/toolitykit.png',
 );
 
 const { browser, page } = await launch();

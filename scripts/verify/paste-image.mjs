@@ -51,26 +51,13 @@ check(
 );
 check('Download reads Download outside a flow', s.saveText === 'Download', s.saveText);
 
-await page.waitForSelector('.canon-split-end .dt-sticker-caption', { timeout: 5000 });
 const credit = await page.evaluate(() => {
-	const end = document.querySelector('.canon-split-end');
-	const box = (el) => el.getBoundingClientRect();
-	const caption = box(end.querySelector('.dt-sticker-caption'));
-	const p = end.querySelector('.pi-credit');
-	const line = box(p);
-	const range = document.createRange();
-	range.selectNodeContents(p);
-	const text = range.getBoundingClientRect();
-	return {
-		inEnd: !!p,
-		below: line.top >= caption.bottom,
-		centred: Math.abs(text.left + text.width / 2 - (caption.left + caption.width / 2)) < 2,
-		align: getComputedStyle(p).textAlign,
-	};
+	const p = document.querySelector('.canon-split-end .pi-credit');
+	return { inEnd: !!p, align: p && getComputedStyle(p).textAlign };
 });
 check(
-	'the credit sits under the sticker caption, centred',
-	credit.inEnd && credit.below && credit.centred && credit.align === 'center',
+	'the credit sits in the end slot, centred',
+	credit.inEnd && credit.align === 'center',
 	JSON.stringify(credit),
 );
 
@@ -225,7 +212,7 @@ let out = await result();
 const today = new Date().toLocaleDateString('en-CA');
 check(
 	'Download writes the crop as PNG',
-	out?.type === 'image/png' && out.width === 990 && out.height === 450 && names[0] === `delphitools-paste-image-${today}.png`,
+	out?.type === 'image/png' && out.width === 990 && out.height === 450 && names[0] === `toolitykit-paste-image-${today}.png`,
 	JSON.stringify({ out, name: names[0] }),
 );
 
@@ -256,7 +243,7 @@ await sleep(400);
 out = await result();
 check(
 	'the whole image downloads as pasted',
-	out?.type === 'image/jpeg' && names.at(-1) === `delphitools-paste-image-${today}.jpg`,
+	out?.type === 'image/jpeg' && names.at(-1) === `toolitykit-paste-image-${today}.jpg`,
 	JSON.stringify({ out, name: names.at(-1) }),
 );
 

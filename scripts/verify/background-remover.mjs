@@ -1,5 +1,5 @@
 // the canon background-remover without the model: picture, source, paste, drop, refine brush
-// the model run itself is bg-removal.mjs (downloads ~44 MB); ?bgMask stands in for it here
+// the model run itself is bg-removal.mjs (downloads ~88 MB); ?bgMask stands in for it here
 
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

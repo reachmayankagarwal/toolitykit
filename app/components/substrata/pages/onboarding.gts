@@ -4,6 +4,7 @@ import CanonButton from 'delphicanon/components/canon-button';
 import CanonDialog from 'delphicanon/components/canon-dialog';
 import CanonSheet from 'delphicanon/components/canon-sheet';
 import { IconSvg } from 'delphitools-v2/components/icon';
+import { SOURCE_REPO } from 'delphitools-v2/lib/source';
 import { finishOnboarding } from 'delphitools-v2/lib/substrata/onboarding-pref';
 import {
 	getPersistenceEnabled,
@@ -15,7 +16,7 @@ import { TrackedExternal } from 'delphitools-v2/lib/tracked-external';
 import './pages.css';
 
 const BUG_MAILTO = 'mailto:tools@rmv.fyi?subject=substrata%20bug%20report';
-const REPO_URL = 'https://github.com/1612elphi/delphitools';
+const REPO_URL = SOURCE_REPO;
 
 const touch = navigator.maxTouchPoints > 1;
 const SLIDES = touch
@@ -104,7 +105,7 @@ export default class Onboarding extends Component<{
 					<div class="sub-pg-onb-page">
 						{{#if (this.is "hello")}}
 							<img
-								src="/substrata/onboarding/welcome.webp"
+								src="/onboarding/welcome.svg"
 								alt=""
 								width="1000"
 								height="786"
@@ -113,7 +114,7 @@ export default class Onboarding extends Component<{
 							<p>
 								Hi, this is
 								Substrata, the
-								delphitools
+								Toolitykit
 								image editor. It
 								does effects,
 								layers, filters,
@@ -127,7 +128,7 @@ export default class Onboarding extends Component<{
 								excitement.</p>
 						{{else if (this.is "local")}}
 							<img
-								src="/substrata/onboarding/local.webp"
+								src="/onboarding/local.svg"
 								alt=""
 								width="1000"
 								height="731"
@@ -145,7 +146,7 @@ export default class Onboarding extends Component<{
 							</p>
 						{{else if (this.is "private")}}
 							<img
-								src="/substrata/onboarding/private.webp"
+								src="/onboarding/private.svg"
 								alt=""
 								width="1000"
 								height="749"
@@ -199,7 +200,7 @@ export default class Onboarding extends Component<{
 								storage.
 							</p>
 							<img
-								src="/substrata/onboarding/still-private.webp"
+								src="/onboarding/still-private.svg"
 								alt=""
 								width="800"
 								height="561"
@@ -235,7 +236,7 @@ export default class Onboarding extends Component<{
 							</p>
 						{{else}}
 							<img
-								src="/substrata/onboarding/not-finished.webp"
+								src="/onboarding/not-finished.svg"
 								alt=""
 								width="1000"
 								height="394"

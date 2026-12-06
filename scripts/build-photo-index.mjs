@@ -63,7 +63,7 @@ async function fetchPage(q, page) {
 		{
 			headers: {
 				'User-Agent':
-					'delphitools photo index (https://delphi.tools)',
+					'Toolitykit photo index (https://github.com/reachmayankagarwal/toolitykit)',
 				...(TOKEN
 					? { Authorization: `Bearer ${TOKEN}` }
 					: {}),

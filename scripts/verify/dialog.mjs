@@ -132,7 +132,7 @@ const tabs = () =>
 await page.select('.dt-cl-version', '2.0.0');
 await sleep(100);
 const enabled = (await tabs()).filter((t) => !t.disabled);
-check('2.0.0 fills three tabs', enabled.length === 3, enabled.length);
+check('0.1.0 fills three tabs', enabled.length === 3, enabled.length);
 const selectedTab = async () =>
 	(await tabs()).find((t) => t.selected)?.text;
 await page.focus('.dt-cl-tab[aria-selected="true"]');

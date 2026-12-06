@@ -40,14 +40,17 @@
 	font-display: swap;
 }
 
-// --canon-segment-font names FluoWrite; the kit ships no font files
+// segment display face for --canon-segment-font; the kit ships no font files
 @font-face {
-	font-family: FluoWrite;
-	src: url("/fonts/fluoWrite-Regular.otf") format("opentype");
+	font-family: "DSEG14 Classic";
+	src: url("/fonts/DSEG14Classic-Regular.woff2") format("woff2");
 	font-display: swap;
 }
 
 html:root {
+	--canon-segment-font:
+		"DSEG14 Classic", ui-monospace, "Cascadia Mono", menlo, monaco,
+		consolas, monospace;
 	--canon-font: "Open Sans Condensed", system-ui, sans-serif;
 	--canon-mono-font: #{crayon.font-family("mono")};
 	--canon-text-title2: 22px;
@@ -2531,88 +2534,6 @@ body {
 	text-transform: lowercase;
 }
 
-// ---------------------------------------------------------------------------
-// Cast lineup geometry. Everything positional lives in this block.
-//   --cast-overlap  how far each figure tucks behind the one to its left
-//   --fig-w         that figure's share of the row width
-//   --fig-drop      baseline nudge, positive moves the figure DOWN
-//   --fig-lift      how far the hovered figure rises
-// The four --fig-w values keep the scale the characters were drawn at, so
-// changing one alone will make that character bigger or smaller than the rest.
-// ---------------------------------------------------------------------------
-.dt-cast-lineup {
-	--cast-overlap: 1.2rem;
-	--fig-lift: #{crayon.size(1)};
-
-	display: flex;
-	align-items: flex-end;
-	justify-content: center;
-	padding-top: crayon.size(2);
-	border-bottom: 2px solid var(--border);
-}
-
-.dt-cast-fig {
-	--fig-drop: 0px;
-
-	display: block;
-	flex: 0 0 var(--fig-w);
-	padding: 0;
-	border: 0;
-	background: none;
-	translate: 0 var(--fig-drop);
-	cursor: pointer;
-	transition:
-		filter 120ms ease-out,
-		opacity 120ms ease-out,
-		translate 120ms ease-out;
-
-	// fixed, not a percentage: percentage margins resolve against the container,
-	// which overlapped the figures far enough to swallow each other's hit areas
-	& + & {
-		margin-left: calc(-1 * var(--cast-overlap));
-	}
-
-	img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	&.is-delphi {
-		--fig-w: 30%;
-	}
-
-	&.is-alien {
-		--fig-w: 25.5%;
-	}
-
-	&.is-emma {
-		--fig-w: 23%;
-	}
-
-	&.is-vito {
-		--fig-w: 22%;
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--primary);
-		outline-offset: 2px;
-	}
-}
-
-.dt-cast-lineup:hover .dt-cast-fig:not(.is-active),
-.dt-cast-lineup:focus-within .dt-cast-fig:not(.is-active) {
-	opacity: 0.55;
-}
-
-.dt-cast-fig.is-active {
-	position: relative;
-	z-index: 1;
-	translate: 0 calc(var(--fig-drop) - var(--fig-lift));
-	filter: drop-shadow(0 0 2px var(--cast-glow))
-		drop-shadow(0 0 10px var(--cast-glow));
-}
-
 .dt-about-note {
 	font-size: crayon.font-size("xs");
 }
@@ -2644,8 +2565,7 @@ body {
 	grid-template-rows: 1fr auto;
 	place-items: center;
 	padding: crayon.size(6) crayon.size(6) 0;
-	background: url("/tiles/regular-tile.png") center bottom / var(--tile)
-		var(--tile) repeat;
+	background: var(--background);
 }
 
 .dt-404-bottom-tile {
@@ -2902,4 +2822,13 @@ body {
 			color: var(--accent-foreground);
 		}
 	}
+}
+
+.dt-licenses-notice {
+	max-width: 80ch;
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
 }

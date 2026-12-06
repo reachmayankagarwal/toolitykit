@@ -26,7 +26,7 @@
 	pointer-events: none;
 }
 
-/* the shell appends the sticker to the end slot; the credit follows its caption */
+/* the contributor credit sits at the end of the end slot */
 .pi-credit {
 	order: 1;
 	margin: 8px 0 0;

@@ -9,7 +9,7 @@ import { BASE, launch, visit, check, finish, sleep } from './harness.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const fonts = {
-	otf: `${root}public/fonts/fluoWrite-Regular.otf`,
+	otf: `${root}public/fonts/write/cmu-serif-400-normal.otf`,
 	woff2: `${root}public/fonts/Iosevka-400.woff2`,
 	ttf: process.env.TTF_FONT ?? '/System/Library/Fonts/Supplemental/Arial.ttf',
 };

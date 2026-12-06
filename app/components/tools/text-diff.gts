@@ -40,8 +40,8 @@ const CopyIcon = <template><IconSvg @name="copy" /></template>;
 const DownloadIcon = <template><IconSvg @name={{(downloadIcon)}} /></template>;
 
 const sample = {
-	old: '# delphitools\nPrivacy-first tools for designers.\nNothing leaves the device.\n\nTools:\n- Colour converter\n- Regex tester\n- Paper sizes\n- Unit converter\n\nEvery tool works offline, on iPhone and iPad.\nVersion 1.0, built in Karlsruhe.',
-	new: '# delphitools\nPrivacy-first tools for designers and developers.\nNothing leaves the device.\n\nTools:\n- Colour converter\n- Regex tester\n- Text diff\n- JSON formatter\n- Paper sizes\n\nEvery tool works offline, on iPhone, iPad and iPhone Duo.\nVersion 1.1, built in Karlsruhe.',
+	old: '# Toolitykit\nPrivacy-first tools for designers.\nNothing leaves the device.\n\nTools:\n- Colour converter\n- Regex tester\n- Paper sizes\n- Unit converter\n\nEvery tool works offline, on iPhone and iPad.\nVersion 1.0.',
+	new: '# Toolitykit\nPrivacy-first tools for designers and developers.\nNothing leaves the device.\n\nTools:\n- Colour converter\n- Regex tester\n- Text diff\n- JSON formatter\n- Paper sizes\n\nEvery tool works offline, on iPhone, iPad and iPhone Duo.\nVersion 1.1.',
 };
 
 const LARGE = 20_000;

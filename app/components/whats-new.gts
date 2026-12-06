@@ -10,12 +10,9 @@ import CanonDialog from 'delphicanon/components/canon-dialog';
 import Icon from 'delphitools-v2/components/icon';
 import './whats-new.css';
 
-const PILL_TEXT = 'welcome to delphitools 2.0!';
+const PILL_TEXT = 'welcome to Toolitykit!';
 
-const EMBER_URL = 'https://emberjs.com';
-const CRAYON_URL = 'https://github.com/TeriyakiBomb/crayon';
-
-const SLIDES = [0, 1, 2, 3];
+const SLIDES = [0, 1, 2];
 
 export default class WhatsNew extends Component {
 	@tracked slide = 0;
@@ -91,135 +88,67 @@ export default class WhatsNew extends Component {
 				<h2
 					class="dt-sr-only"
 					id={{this.titleId}}
-				>delphitools 2.0</h2>
+				>Welcome to Toolitykit</h2>
 				<div class="dt-wn-slide">
 					{{#if (eq this.slide 0)}}
 						<img
-							src="/art/delphi-house.webp"
-							width="640"
-							height="639"
+							src="/onboarding/welcome.svg"
+							width="1000"
+							height="786"
 							alt=""
 							class="dt-wn-art"
 						/>
 						<p>
-							After half a year, I'd
-							like to welcome you to
-							delphitools 2.0, rebuilt
-							from the ground up using
-							<a
-								href={{EMBER_URL}}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="dt-wn-link"
-							>Ember 7</a>
-							and
-							<a
-								href={{CRAYON_URL}}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="dt-wn-link"
-							>Crayon CSS</a>, both
-							excellent frameworks you
-							should be checking out
-							if you are also a
-							habitual computer
-							toucher chronically ill
-							with The Internet.
+							Toolitykit is a box of
+							free tools for files,
+							images, PDFs, colour,
+							text and code. Search
+							for a tool, or drop a
+							file on the box below
+							to see every tool that
+							can open it.
 						</p>
 					{{else if (eq this.slide 1)}}
 						<img
-							src="/art/wn-av.webp"
-							width="960"
-							height="440"
+							src="/onboarding/local.svg"
+							width="1000"
+							height="786"
 							alt=""
 							class="dt-wn-art"
 						/>
 						<p>
-							Version 2.0 comes with a
-							lot of improvements. I
-							won't spoil all of them
-							here, but do check out
-							the new Audio & Video
-							category with
-							oft-requested features
-							such as an
+							Tools can be chained
+							together with
+							<LinkTo
+								@route="workflows"
+								class="dt-wn-link"
+							>Workflows</LinkTo>,
+							so a file can go from one
+							step to the next, such as
+							trimming a video, adding
 							<LinkTo
 								@route="tools.tool"
 								@model="auto-subtitle"
 								class="dt-wn-link"
-							>automatic subtitle
-								generator</LinkTo>,
-							a
-							<LinkTo
-								@route="tools.tool"
-								@model="video-trimmer"
-								class="dt-wn-link"
-							>video trimmer</LinkTo>
-							and - somehow - a
-							<LinkTo
-								@route="tools.tool"
-								@model="screen-recorder"
-								class="dt-wn-link"
-							>screen recorder</LinkTo>.
-							Try them today! Or
-							don't! I won't know
-							either way!
-						</p>
-					{{else if (eq this.slide 2)}}
-						<img
-							src="/art/wn-workflows.webp"
-							width="960"
-							height="726"
-							alt=""
-							class="dt-wn-art"
-						/>
-						<p>
-							In addition, delphitools
-							now offers
-							<LinkTo
-								@route="workflows"
-								class="dt-wn-link"
-							>Workflows</LinkTo>!
-							These are currently
-							experimental, but let
-							you chain single tools
-							into a sequence of
-							actions that you can
-							carry your files between
-							without uploading. And
-							as you're well aware,
-							dear reader, this is
-							done without any cloud
-							capabilities at all, and
-							none of your files ever
-							leave your computer,
-							cross my heart and hope
-							to die.
+							>subtitles</LinkTo>
+							and exporting it.
 						</p>
 					{{else}}
 						<img
-							src="/art/wn-home.webp"
-							width="960"
-							height="497"
+							src="/onboarding/private.svg"
+							width="1000"
+							height="786"
 							alt=""
 							class="dt-wn-art"
 						/>
 						<p>
-							There's more, so please,
-							make yourself at home.
-							Stay as long as you
-							like, and be sure to
-							reload the front page to
-							view the many incredible
-							donated pieces of hero
-							art by talented human
-							artists! Below that
-							you'll find the omnibox,
-							which is so much more
-							than a search bar... try
-							typing some colour codes
-							in there for a laugh.
-							Something might happen!
+							Everything runs on your
+							device. Your files are
+							never uploaded, there are
+							no accounts and nothing
+							is tracked. Try typing a
+							colour code into the box
+							below.
 						</p>
 					{{/if}}
 				</div>

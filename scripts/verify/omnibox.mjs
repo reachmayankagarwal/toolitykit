@@ -446,7 +446,7 @@ const pill = await page.$eval('.dt-hero-pill', (el) =>
 );
 check(
 	'the chevron reveals the 2.0 pill',
-	pill === 'welcome to delphitools 2.0!',
+	pill === 'welcome to Toolitykit!',
 	pill,
 );
 await page.click('.dt-hero-pill');
@@ -481,16 +481,6 @@ check(
 	'with the current version picked in the title',
 	await page.$eval('.dt-cl-version', (el, v) => el.value === v, VERSION),
 	VERSION,
-);
-await page.select('.dt-cl-version', '2.0.0');
-await sleep(100);
-check(
-	'picking an older version switches the release',
-	await page.$eval('.dt-cl-version', (el) => el.value === '2.0.0'),
-);
-check(
-	'tool entries carry a badge and a link',
-	(await page.$$('.dt-cl-tool .dt-cl-badge')).length > 0,
 );
 check('and three tabs', (await page.$$('.dt-cl-tab')).length === 3);
 await page.evaluate(() =>

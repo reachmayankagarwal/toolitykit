@@ -1,11 +1,11 @@
 {
 	"name": "delphitools-v2",
-	"version": "2.4.2",
+	"version": "0.1.0",
 	"private": true,
-	"description": "Small description for delphitools-v2 goes here",
-	"repository": "",
-	"license": "0BSD",
-	"author": "",
+	"description": "Toolitykit: free tools that run in your browser",
+	"repository": "github:reachmayankagarwal/toolitykit",
+	"license": "AGPL-3.0-or-later",
+	"author": "Mayank Agarwal",
 	"exports": {
 		"./tests/*": "./tests/*",
 		"./*": "./app/*"
@@ -50,7 +50,9 @@
 		"verify:static": "node scripts/verify/static.mjs",
 		"verify:text-intake": "node scripts/verify/text-intake.mjs",
 		"verify:uuid-genny": "node scripts/verify/uuid-genny.mjs",
-		"verify:workflows": "node scripts/verify/workflows.mjs"
+		"verify:workflows": "node scripts/verify/workflows.mjs",
+		"license-check": "node scripts/license-check.mjs",
+		"asset-check": "node scripts/asset-check.mjs"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.29.7",

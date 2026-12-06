@@ -11,7 +11,7 @@ const SKIP = new Set([
 	'harness.mjs',
 	// needs build:static first
 	'static.mjs',
-	// ~44 mb model download
+	// ~88 mb model download
 	'bg-removal.mjs',
 	// ~10 mb mupdf wasm
 	'pdf-compressor.mjs',

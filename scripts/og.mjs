@@ -3,20 +3,21 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import { SITE_ORIGIN } from './site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const assets = join(root, 'assets/og');
 const read = (f) => readFileSync(join(assets, f));
-const dataUri = (f, type) =>
-	`data:${type};base64,${read(f).toString('base64')}`;
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const CREAM = '#faf5e6';
-const BORDER = '#1b5e20';
-const TITLE = '#14481a';
-const SUB = '#1e6626';
-const URL_SAGE = '#93a98d';
+// Toolitykit palette
+const SURFACE = '#FBF8FF';
+const PRIMARY = '#4052D6';
+const TITLE = '#1B1B21';
+const SUB = '#46464F';
+const PEACH = '#FFB59E';
+const MINT = '#9DF0C4';
 
 export const ogFonts = [
 	{
@@ -33,12 +34,6 @@ export const ogFonts = [
 	},
 ];
 
-const MARK = dataUri('mark.jpg', 'image/jpeg');
-const heroFile = read('hero.png');
-const HERO = `data:image/png;base64,${heroFile.toString('base64')}`;
-// png dimensions come from ihdr
-const HERO_ASPECT = heroFile.readUInt32BE(16) / heroFile.readUInt32BE(20);
-
 const h = (type, props = {}, children) => ({
 	type,
 	props: children === undefined ? props : { ...props, children },
@@ -50,90 +45,59 @@ const Frame = (children) =>
 		{
 			style: {
 				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'flex-end',
 				width: '100%',
 				height: '100%',
-				padding: 14,
-				backgroundColor: BORDER,
+				padding: '0 64px 48px',
+				position: 'relative',
+				backgroundColor: SURFACE,
+				borderTop: `24px solid ${PRIMARY}`,
 				fontFamily: 'Quattro',
 			},
 		},
-		h(
-			'div',
-			{
-				style: {
-					position: 'relative',
-					display: 'flex',
-					flexDirection: 'column',
-					justifyContent: 'flex-end',
-					flex: 1,
-					overflow: 'hidden',
-					backgroundColor: CREAM,
-					paddingLeft: 56,
-					paddingRight: 56,
-					paddingBottom: 40,
-				},
-			},
-			children,
-		),
+		children,
 	);
 
-const TileBand = () =>
-	h(
+// the four-square mark, drawn with boxes so it needs no image file
+const Mark = (size = 168) => {
+	const cell = size * 0.42;
+	const box = (background, radius, opacity = 1) =>
+		h('div', {
+			style: {
+				width: cell,
+				height: cell,
+				borderRadius: radius,
+				backgroundColor: background,
+				opacity,
+			},
+		});
+	return h(
 		'div',
 		{
 			style: {
 				position: 'absolute',
-				top: -30,
-				left: 0,
+				right: 56,
+				top: 56,
 				display: 'flex',
-				flexDirection: 'column',
-				color: SUB,
-				opacity: 0.4,
-				maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)',
-				fontSize: 46,
-				fontWeight: 700,
-				lineHeight: 1.3,
+				flexWrap: 'wrap',
+				justifyContent: 'space-between',
+				alignContent: 'space-between',
+				width: size,
+				height: size,
+				padding: size * 0.06,
+				borderRadius: size * 0.29,
+				backgroundColor: PRIMARY,
 			},
 		},
-		[0, 1, 2, 3, 4].map((row) =>
-			h(
-				'div',
-				{
-					style: {
-						marginLeft: -60 - row * 95,
-						whiteSpace: 'nowrap',
-					},
-				},
-				'delphitools '.repeat(9),
-			),
-		),
+		[
+			box('#FFFFFF', cell * 0.31),
+			box(PEACH, cell / 2),
+			box(MINT, cell / 2),
+			box('#FFFFFF', cell * 0.31, 0.55),
+		],
 	);
-
-const Mark = () =>
-	h('img', {
-		src: MARK,
-		width: 168,
-		height: 168,
-		style: { position: 'absolute', right: 36, bottom: 30 },
-	});
-
-const Hero = () =>
-	h(
-		'div',
-		{
-			style: {
-				display: 'flex',
-				flex: 1,
-				alignItems: 'center',
-				justifyContent: 'center',
-			},
-		},
-		h('img', {
-			src: HERO,
-			width: 1000,
-			height: Math.round(1000 / HERO_ASPECT),
-		}),
-	);
+};
 
 const Title = (text) => {
 	const size =
@@ -175,39 +139,30 @@ const Subtitle = (text) =>
 		text,
 	);
 
-const SiteUrl = (gap = 96) =>
+const SiteUrl = () =>
 	h(
 		'div',
 		{
 			style: {
 				display: 'flex',
-				marginTop: gap,
+				marginTop: 72,
 				fontSize: 34,
-				color: URL_SAGE,
+				color: PRIMARY,
 			},
 		},
-		'https://delphi.tools/',
+		`${SITE_ORIGIN.replace(/^https?:\/\//, '')}`,
 	);
 
 export const toolCard = (name) =>
+	Frame([Mark(), Title(name), Subtitle('a free tool on Toolitykit'), SiteUrl()]);
+
+export const siteCard = () =>
 	Frame([
-		TileBand(),
 		Mark(),
-		Title(name),
-		Subtitle('a free tool on delphitools'),
+		Title('Toolitykit'),
+		Subtitle('Free tools that run in your browser. Files stay on your device.'),
 		SiteUrl(),
 	]);
-
-export const canonCard = (name) =>
-	Frame([
-		TileBand(),
-		Mark(),
-		Title(name),
-		Subtitle("Delphi's Canon UI Kit"),
-		SiteUrl(),
-	]);
-
-export const siteCard = () => Frame([Hero(), SiteUrl(0)]);
 
 export async function renderPng(element) {
 	const svg = await satori(element, { ...OG_SIZE, fonts: ogFonts });
@@ -226,9 +181,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		await renderPng(toolCard('PX to REM')),
 	);
 	writeFileSync(join(outDir, 'site.png'), await renderPng(siteCard()));
-	writeFileSync(
-		join(outDir, 'canon.png'),
-		await renderPng(canonCard('CanonSlider')),
-	);
 	console.log('wrote', outDir);
 }

@@ -1,30 +1,40 @@
-![delphitools wordmark](public/heroes/delphi.webp)
+<p align="center"><img src="public/toolitykit.svg" width="96" height="96" alt=""></p>
 
-<h1 align="center">delphitools</h1>
-<p align="center">the open source toolkit for digital creatives</p>
+<h1 align="center">Toolitykit</h1>
+<p align="center">Free tools that run in your browser</p>
 
 # Overview
 
-delphitools is a collection of over 80 simple, local-only tools that run in your browser and all solve a problem that I, delphi, have personally had. It is implemented in [Ember.js](https://github.com/emberjs/ember.js) and [Crayon CSS](https://github.com/TeriyakiBomb/crayon) for styling.
+Toolitykit is a collection of small, local-only tools for files, images, PDFs, colour, text and code. Every tool runs in your browser. There are no logins, no uploads and no data collection, and most tools work offline once loaded.
 
-All tools are completely open source and transparent. They are componentised and modular, and more tools are added on a regular basis.
+It is built with [Ember.js](https://emberjs.com), [Vite](https://vite.dev) and [Crayon CSS](https://github.com/TeriyakiBomb/crayon).
 
-delphitools is developed under the Zero-Clause BSD license and as such, is freely available for modification and distribution. If you are missing anything, please feel free to submit an issue or pull request.
+# License
 
-If you're on a different platform, try the [delphitools CLI](https://github.com/1612elphi/delphitools-cli), written in Rust, or the iOS version.
+Toolitykit is free software under the GNU Affero General Public License, version 3 or later (see [LICENSE](LICENSE)). It includes MuPDF, which is also AGPL-3.0.
 
-# Rationale
+If you host a modified copy for other people to use, you must offer them the complete source of the version you run (AGPL-3.0 section 13). The footer's "Source code" link does this when you set `SOURCE_REPO` in `app/lib/source.ts` to your own repository.
 
-delphitools exists as an answer to online tools that all do one thing, and not particularly well at that. It requires no logins, no paywalls, has no hidden features, no premium service, no social features, runs entirely in the browser and doesn't even require an internet connection to function.
+Third-party code, fonts, data and models keep their own licenses; see [NOTICE](NOTICE) and [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md). The same list is on the in-app Licenses page.
 
-# Installation
+# Development
 
-For local installation, please clone the repository to a destination of your choosing and run the following commands to start a local, Vite-based development server.
+Requires Node.js 20.19 or later.
 
 ```bash
-bun install
-bun start
+npm ci
+npm start              # dev server on http://localhost:3000
+npm test               # build in development mode and run QUnit
+npm run lint           # ESLint, types, templates, styles and Prettier
+npm run license-check  # every npm dependency against the allowed licenses
+npm run asset-check    # no restricted art, fonts or models in the tree
 ```
+
+# Hosting
+
+`npm run build:static` writes a static site to `dist/`, with a prerendered page and share card per tool. Set `SITE_ORIGIN` to your public URL first so share cards and canonical links point at it.
+
+`dist/` can be served by any static host. `wrangler.jsonc` deploys it to Cloudflare Workers static assets, and the `Dockerfile` serves it with a small web server. CI deploys previews for pull requests and production from `main` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set.
 
 # Included Tools
 

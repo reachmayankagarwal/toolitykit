@@ -1,6 +1,6 @@
 import { isIosWebKit } from 'delphitools-v2/lib/platform';
 
-export const MODEL_ID = 'briaai/RMBG-1.4';
+export const MODEL_ID = 'onnx-community/ormbg-ONNX';
 
 // fp16 preserves edge detail
 const DTYPE = 'fp16';

@@ -1,4 +1,4 @@
-// real rmbg-1.4 bake; complements m7.mjs which stubs the matte
+// real background-removal bake; complements m7.mjs which stubs the matte
 // MECH = mechanics must pass; QUALITY = synthetic subject, informative
 // needs npm run dev on :3000
 import { tmpdir } from "node:os";
@@ -65,7 +65,7 @@ check("MECH pre: subject pixel is dark", `[${preSubject}]`, near(preSubject, [43
 // add effect → auto-bake (ensureMatte → hub download → pipeline)
 await page.evaluate((id) => window.__substrata.effect(id, "remove-background"), raster.id);
 
-console.log("… baking (real model; first run downloads ~44 MB)");
+console.log("… baking (real model; first run downloads ~88 MB)");
 const t0 = Date.now();
 let last = "";
 let st = null;

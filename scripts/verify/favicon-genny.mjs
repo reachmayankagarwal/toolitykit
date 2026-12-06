@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { launch, visit, check, sleep, finish } from './harness.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const SOURCE = join(root, 'public/delphi.png');
+const SOURCE = join(root, 'public/toolitykit.png');
 const SIZES = [16, 32, 48, 64, 128, 180, 192, 512];
 const ICO_SIZES = [16, 32, 48, 64];
 
@@ -92,10 +92,10 @@ const source = await page.evaluate(() => ({
 	tab: document.querySelector('.favicon-tab--front img')?.src.startsWith('data:image/png'),
 	name: document.querySelector('.favicon-tab-title').textContent.trim(),
 }));
-check('the file name becomes the title', source.title === 'delphi', source.title);
+check('the file name becomes the title', source.title === 'toolitykit', source.title);
 const [, w, h, side] = source.detail.match(/^(\d+) × (\d+) → (\d+) × \3$/) ?? [];
 check('the detail reads source → crop, centred largest square', side && Number(side) === Math.min(w, h), source.detail);
-check('the scene shows the 32 px icon in the tab, named', source.tab && source.name === 'delphi');
+check('the scene shows the 32 px icon in the tab, named', source.tab && source.name === 'toolitykit');
 
 // crop: the arrow keys resize it, and the icons follow
 const first = (await page.$eval('.favicon-well img', (el) => el.src));

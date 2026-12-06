@@ -39,7 +39,7 @@ module('Unit | Tool | base64-image-encoder', function () {
 		);
 		assert.strictEqual(
 			atob(idleText).slice(0, 19),
-			'delphitools base64 ',
+			'Toolitykit base64 ',
 		);
 	});
 });

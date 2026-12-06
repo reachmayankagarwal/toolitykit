@@ -5,7 +5,7 @@ import { getPersistenceEnabled } from './persistence-pref';
 import { isIosWebKit } from 'delphitools-v2/lib/platform';
 
 // birefnet buffer limit
-const MODEL_ID = 'briaai/RMBG-1.4';
+const MODEL_ID = 'onnx-community/ormbg-ONNX';
 
 export type MatteDevice = 'webgpu' | 'wasm';
 

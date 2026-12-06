@@ -12,19 +12,18 @@ import AppTab from 'delphitools-v2/components/app-tab';
 import BandTape, { TapeShuffle } from 'delphitools-v2/components/band-tape';
 import ColourNotationSelector from 'delphitools-v2/components/colour-notation-selector';
 import FlowState from 'delphitools-v2/components/flow-state';
-import MagazineOverlay from 'delphitools-v2/components/magazine/overlay';
 import { IconSvg } from 'delphitools-v2/components/icon';
 import {
-	CANON_KIT_ID,
 	getToolById,
 	getCategoryByToolId,
 } from 'delphitools-v2/lib/tools';
+import AppFooter from 'delphitools-v2/components/app-footer';
 
 const PAGES: Record<string, { title: string; icon: string }> = {
 	index: { title: 'Home', icon: 'home' },
 	workflows: { title: 'Workflows', icon: 'workflow' },
 	experiments: { title: 'Experiments', icon: 'flask-conical' },
-	elsewhere: { title: 'Elsewhere', icon: 'globe' },
+	licenses: { title: 'Licenses', icon: 'scale' },
 };
 
 export default class ApplicationTemplate extends Component {
@@ -52,11 +51,7 @@ export default class ApplicationTemplate extends Component {
 
 	get page(): { title: string; icon: string; description?: string } {
 		const route = this.router.currentRouteName ?? '';
-		const tool = this.toolId
-			? getToolById(this.toolId)
-			: route.startsWith('canon.')
-				? getToolById(CANON_KIT_ID)
-				: undefined;
+		const tool = this.toolId ? getToolById(this.toolId) : undefined;
 		if (tool)
 			return {
 				title: tool.name,
@@ -65,7 +60,7 @@ export default class ApplicationTemplate extends Component {
 			};
 		return (
 			PAGES[route] ?? {
-				title: 'delphitools',
+				title: 'Toolitykit',
 				icon: 'layout-grid',
 			}
 		);
@@ -81,7 +76,7 @@ export default class ApplicationTemplate extends Component {
 	}
 
 	<template>
-		{{pageTitle "delphitools"}}
+		{{pageTitle "Toolitykit"}}
 
 		{{#if this.isBare}}
 			{{outlet}}
@@ -169,11 +164,11 @@ export default class ApplicationTemplate extends Component {
 						{{this.flow.main}}
 					>
 						{{outlet}}
+						<AppFooter />
 					</main>
 					<CanonToast />
 				</div>
 			</div>
 		{{/if}}
-		<MagazineOverlay />
 	</template>
 }

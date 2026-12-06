@@ -129,14 +129,3 @@
 	}
 }
 
-.dt-grid.is-featured .dt-cell[href="/experiments"]::after {
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	width: 40px;
-	height: 40px;
-	background: url("/art/alien-badge.webp") center / contain no-repeat;
-	content: "";
-	pointer-events: none;
-	rotate: -8deg;
-}

@@ -1,4 +1,4 @@
-# DESIGN.md — delphitools "dense / flush / hairline" system (Ember + Crayon)
+# DESIGN.md: Toolitykit "dense / flush / hairline" system (Ember + Crayon)
 
 The visual language for every tool. Read this plus one reference tool before you
 restyle or build. The canonical, fully-realised references live in the current

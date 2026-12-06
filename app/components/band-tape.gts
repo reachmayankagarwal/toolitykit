@@ -7,56 +7,33 @@ import CanonButton from 'delphicanon/components/canon-button';
 import { IconSvg } from 'delphitools-v2/components/icon';
 import type SidebarService from 'delphitools-v2/services/sidebar';
 
-const TAPES = [
-	'benedict',
-	'tilcayo',
-	'digital',
-	'flush',
-	'scribble',
-	'lakewood',
-	'barman',
-	'good-sandwich',
-	'bad-sandwich',
-	'newman',
-	'dansom',
-	'seafoam',
-	'gripp',
-	'silkmoth',
-	'zephyr',
-	'wirman',
-	'tapdole',
-	'mariana',
-	'yu',
-	'madeline',
-	'faden',
-	'murtaugh',
-	'lorelei',
-	'yefreitor',
-	'barry',
-	'birch',
-	'cameron',
-	'esquire',
-	'believe',
-	'dahlia',
-	'pfleumer',
-	'pride-rainbow',
-	'pride-transgender',
-	'pride-bisexual',
-	'pride-non-binary',
-	'pride-lesbian',
-	'pride-pansexual',
-	'pride-asexual',
-	'pride-intersex',
-	'pride-genderfluid',
-	'pride-aromantic',
-	'pride-agender',
-	'pride-demisexual',
-	'pride-queer',
-	'pride-polyamory',
-	'pride-demigirl',
-	'pride-demiboy',
-	'pride-transfem',
-	'pride-transmasc',
+// Toolitykit's own tapes: CSS patterns, no image files
+const stripes = (...colours: string[]) => {
+	const step = 100 / colours.length;
+	const stops = colours
+		.map((c, i) => `${c} ${i * step}% ${(i + 1) * step}%`)
+		.join(', ');
+	return `linear-gradient(to bottom, ${stops})`;
+};
+
+const diagonal = (a: string, b: string, size = 18) =>
+	`repeating-linear-gradient(135deg, ${a} 0 ${size}px, ${b} ${size}px ${size * 2}px)`;
+
+const dots = (dot: string, ground: string) =>
+	`radial-gradient(circle at 50% 50%, ${dot} 0 6px, transparent 7px) 0 0 / 24px 24px, ${ground}`;
+
+const TAPES: string[] = [
+	diagonal('#4052D6', '#5A6BE8'),
+	dots('#FFB59E', '#4052D6'),
+	dots('#4052D6', '#9DF0C4'),
+	diagonal('#FFB59E', '#FFDBCF', 14),
+	diagonal('#9DF0C4', '#C8F0D8', 14),
+	dots('#FFFFFF', '#A34FC2'),
+	diagonal('#00838F', '#26A6B2', 12),
+	stripes('#E0573F', '#E08A1E', '#B58E00', '#1E9E62', '#4052D6', '#A34FC2'),
+	stripes('#5BCEFA', '#F5A9B8', '#FFFFFF', '#F5A9B8', '#5BCEFA'),
+	stripes('#D60270', '#D60270', '#9B4F96', '#0038A8', '#0038A8'),
+	stripes('#FCF434', '#FFFFFF', '#9C59D1', '#2C2C2C'),
 ];
 
 const pick = (not = -1) => {
@@ -96,32 +73,13 @@ export default class BandTape extends Component {
 		return tape.index;
 	}
 
-	get src() {
-		return `/backdrops/${TAPES[this.index]}.webp`;
-	}
-
-	get isFlag() {
-		return TAPES[this.index]?.startsWith('pride-') ?? false;
-	}
-
-	get flagStyle() {
-		return htmlSafe(`background-image: url("${this.src}")`);
+	get style() {
+		return htmlSafe(`background: ${TAPES[this.index]}`);
 	}
 
 	<template>
 		<div class="dt-tape" inert={{this.sidebar.open}}>
-			{{#if this.isFlag}}
-				<div
-					class="dt-tape-art is-flag"
-					style={{this.flagStyle}}
-				></div>
-			{{else}}
-				<img
-					class="dt-tape-art"
-					src={{this.src}}
-					alt=""
-				/>
-			{{/if}}
+			<div class="dt-tape-art" style={{this.style}}></div>
 			<ShuffleButton @class="dt-tape-shuffle" />
 		</div>
 	</template>

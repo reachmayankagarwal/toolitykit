@@ -17,14 +17,13 @@ interface Signature {
 }
 
 const GLYPHS: Record<string, string[]> = {
-	D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-	E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+	T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+	O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
 	L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-	P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-	H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+	K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
 	I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
 };
-const WORD = 'DELPHI';
+const WORD = 'TOOLKIT';
 const BARCODE_WIDTH = WORD.length * 6 - 1;
 
 const BARS = [...WORD].flatMap((letter, k) => {
@@ -73,14 +72,14 @@ class WorkflowTemplate extends Component<Signature> {
 						patternUnits="userSpaceOnUse"
 					>
 						<image
-							href="/art/alien-badge.webp"
+							href="/toolitykit.svg"
 							x="10"
 							y="32"
 							width="40"
 							height="40"
 						/>
 						<image
-							href="/art/alien-badge.webp"
+							href="/toolitykit.svg"
 							x="70"
 							y="136"
 							width="40"
@@ -98,7 +97,7 @@ class WorkflowTemplate extends Component<Signature> {
 				<div class="dt-pass-main">
 					<p class="dt-pass-band">
 						<Icon @name="workflow" />
-						delphitools Workflow:
+						Toolitykit Workflow:
 					</p>
 					<ol class="dt-pass-legs">
 						{{#each

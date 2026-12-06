@@ -53,7 +53,7 @@ if (!existsSync(join(dist, 'index.html'))) {
 			title: document.title,
 			og: document
 				.querySelector('meta[property="og:image"]')
-				?.content.replace('https://delphi.tools', ''),
+				?.content.replace(/^https?:\/\/[^/]+/, ''),
 			description: document
 				.querySelector('meta[name="description"]')
 				?.content.trim(),

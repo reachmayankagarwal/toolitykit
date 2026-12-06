@@ -520,15 +520,6 @@ export default class AutoSubtitleTool extends Component {
 					@onClose={{this.closeWarning}}
 					aria-label="Experimental mode"
 				>
-					<:header>
-						<img
-							class="as-warning-art"
-							src="/art/760mb.webp"
-							width="960"
-							height="435"
-							alt=""
-						/>
-					</:header>
 					<:footer as |close|>
 						<CanonButton
 							class="as-warning-cancel"

@@ -73,7 +73,6 @@ import iCode from '../icons/code.svg?raw';
 import iCode2 from '../icons/code-2.svg?raw';
 import iCoffee from '../icons/coffee.svg?raw';
 import iCombine from '../icons/combine.svg?raw';
-import iComponent from '../icons/component.svg?raw';
 import iContrast from '../icons/contrast.svg?raw';
 import iCookingPot from '../icons/cooking-pot.svg?raw';
 import iCopy from '../icons/copy.svg?raw';
@@ -218,7 +217,6 @@ import iSkipBack from '../icons/skip-back.svg?raw';
 import iSkipForward from '../icons/skip-forward.svg?raw';
 import iSlash from '../icons/slash.svg?raw';
 import iSlidersHorizontal from '../icons/sliders-horizontal.svg?raw';
-import iSmartphone from '../icons/smartphone.svg?raw';
 import iSpace from '../icons/space.svg?raw';
 import iSparkle from '../icons/sparkle.svg?raw';
 import iSparkles from '../icons/sparkles.svg?raw';
@@ -231,7 +229,6 @@ import iSquareMinus from '../icons/square-minus.svg?raw';
 import iSquarePlus from '../icons/square-plus.svg?raw';
 import iSquareSquare from '../icons/square-square.svg?raw';
 import iSquareStack from '../icons/square-stack.svg?raw';
-import iSquareTerminal from '../icons/square-terminal.svg?raw';
 import iSquareX from '../icons/square-x.svg?raw';
 import iStamp from '../icons/stamp.svg?raw';
 import iStar from '../icons/star.svg?raw';
@@ -339,7 +336,6 @@ export const icons: Record<string, string> = {
 	'code-2': iCode2,
 	coffee: iCoffee,
 	combine: iCombine,
-	component: iComponent,
 	contrast: iContrast,
 	'cooking-pot': iCookingPot,
 	copy: iCopy,
@@ -484,7 +480,6 @@ export const icons: Record<string, string> = {
 	'skip-forward': iSkipForward,
 	slash: iSlash,
 	'sliders-horizontal': iSlidersHorizontal,
-	smartphone: iSmartphone,
 	space: iSpace,
 	sparkle: iSparkle,
 	sparkles: iSparkles,
@@ -497,7 +492,6 @@ export const icons: Record<string, string> = {
 	'square-plus': iSquarePlus,
 	'square-square': iSquareSquare,
 	'square-stack': iSquareStack,
-	'square-terminal': iSquareTerminal,
 	'square-x': iSquareX,
 	stamp: iStamp,
 	star: iStar,

@@ -133,7 +133,7 @@ const pass = await page.evaluate(() => {
 });
 check(
 	'a share link renders the bare boarding pass',
-	pass.band === 'delphitools Workflow:' &&
+	pass.band === 'Toolitykit Workflow:' &&
 		pass.legs.join('|') === 'First, Paste Image|Then... Metadata Stripper' &&
 		pass.go === "Let's go" &&
 		pass.bare,

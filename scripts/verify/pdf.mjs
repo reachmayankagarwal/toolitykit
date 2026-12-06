@@ -32,7 +32,7 @@ writeFileSync(fixture, await doc.save());
 const IMAGE = join(
 	dirname(fileURLToPath(import.meta.url)),
 	'../..',
-	'public/delphi.png',
+	'public/toolitykit.png',
 );
 
 const MM_TO_PT = 72 / 25.4;

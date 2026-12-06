@@ -1,6 +1,6 @@
-delphitools is built on the backs of many incredible open-source projects. It would not be possible without the tireless work of competent and kind-hearted maintainers and contributors. 
+Toolitykit is built on the backs of many incredible open-source projects. It would not be possible without the tireless work of competent and kind-hearted maintainers and contributors. 
 
-delphitools uses the following open-source libraries, licensed under their respective licenses.
+Toolitykit uses the following open-source libraries, licensed under their respective licenses.
 
 ## NPM components
 
@@ -60,6 +60,7 @@ Jost (The Jost Project Authors, via fontsource 5.3.0): OFL-1.1
 Oswald (The Oswald Project Authors, via fontsource 5.3.0): OFL-1.1
 Source Serif 4 (Adobe, via fontsource 5.3.1): OFL-1.1
 IBM Plex Mono (IBM Corp., via fontsource 5.3.0): OFL-1.1
+DSEG14 Classic (keshikan, DSEG 0.46.0): OFL-1.1
 CMU Serif, CMU Sans Serif, CMU Typewriter Text (Computer Modern Unicode 0.7.0, Andrey V. Panov, via CTAN cm-unicode): OFL-1.1
 
 ## Data

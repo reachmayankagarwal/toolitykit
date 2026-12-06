@@ -1,0 +1,105 @@
+Toolitykit
+Copyright (C) 2026 Mayank Agarwal and Toolitykit contributors
+
+Toolitykit is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. See LICENSE.
+
+If you host a modified copy of Toolitykit for others to use over a
+network, you must offer them its complete source code (AGPL-3.0,
+section 13). The app's footer links to the source of the running build.
+
+
+Third-party works in this repository
+------------------------------------
+
+These files are the work of others and keep their own licenses.
+
+  public/mupdf/
+      MuPDF (Artifex Software), AGPL-3.0-or-later; see
+      LICENSE.mupdf.txt in that directory.
+
+  public/compress/
+      jSquash builds of MozJPEG, libwebp, OxiPNG and libavif/aom; see the
+      LICENSE.*.md files in that directory.
+
+  public/jxl/
+      jSquash build of libjxl (wrapper Apache-2.0, libjxl BSD-3-Clause).
+
+  public/mediainfo/
+      MediaInfoLib (MediaArea), BSD-2-Clause; see LICENSE.mediainfo.txt in
+      that directory.
+
+  public/lib/imagetracer_v1.2.6.js
+      imagetracerjs (Andras Jankovics), The Unlicense.
+
+  app/lib/editor/footnote-md.ts
+      Vendored from markdown-it-footnote 4.0.0, MIT.
+
+  app/lib/substrata/preset-shapes.ts
+      SVG path data from Phosphor Icons v2.1.1, MIT
+      (Copyright (c) 2023 Phosphor Icons).
+
+  app/lib/pandoc/pandoc-core.js
+      The pandoc-wasm JavaScript wrapper, MIT (Tweag I/O Limited, Johannes
+      Wilm, and pandoc-wasm contributors). The pandoc.wasm binary itself is
+      GPL-2.0-or-later and is not in this repository; the Document
+      Converter fetches it from a public CDN at run time.
+
+  public/fonts/OpenSansCondensedV.woff2, OpenSansCondensedV-Italic.woff2
+      Open Sans (The Open Sans Project Authors), SIL Open Font License 1.1.
+
+  public/fonts/iAWriterQuattroV.woff2, iAWriterQuattroV-Italic.woff2,
+  assets/og/quattro-italic-*.ttf
+      iA Writer Quattro (Information Architects), SIL Open Font License 1.1.
+
+  public/fonts/Iosevka-400.woff2, Iosevka-700.woff2
+      Iosevka (Renzhi Li), SIL Open Font License 1.1.
+
+  public/fonts/DSEG14Classic-Regular.woff2
+      DSEG (keshikan), SIL Open Font License 1.1; see DSEG-OFL.txt.
+
+  public/fonts/NotoSansShavian-Regular.woff2
+      Noto Sans Shavian (Google), SIL Open Font License 1.1.
+
+  public/fonts/substrata/, public/fonts/write/
+      Inter, Jost, Oswald, Source Serif 4, IBM Plex Mono and Computer
+      Modern Unicode, SIL Open Font License 1.1; see the *-OFL.txt files.
+
+  public/flags/
+      circle-flags (HatScripts), MIT.
+
+  public/hyphenation/
+      Hyphenation patterns from CTAN hyph-utf8; see the .licence.txt
+      files in that directory.
+
+  public/data/shavian-dictionary-full.json, app/lib/shavian/dictionary-core.json
+      Derived from the CMU Pronouncing Dictionary (Carnegie Mellon
+      University), BSD-2-Clause.
+
+  public/data/eff-large-wordlist.txt
+      EFF Large Wordlist for passphrases, by the Electronic Frontier
+      Foundation, CC BY 3.0 US
+      (https://creativecommons.org/licenses/by/3.0/us/).
+
+  public/substrata/luts/
+      Some of these film-emulation LUTs are downsampled from the
+      RawTherapee Film Simulation Collection (Pat David, Pavlov Dmitry,
+      Michael Ezra), CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). Treat every file
+      in this directory as CC BY-SA 4.0.
+
+
+Fetched at run time (not in this repository)
+--------------------------------------------
+
+  Background removal: onnx-community/ormbg-ONNX, Apache-2.0
+      (based on schirrmacher/ormbg).
+  Speech recognition: Xenova/whisper-base and Xenova/whisper-small,
+      Apache-2.0; onnx-community/whisper-large-v3-turbo_timestamped, based
+      on openai/whisper-large-v3-turbo, MIT.
+  Document conversion: pandoc.wasm, GPL-2.0-or-later.
+
+npm dependencies keep their own licenses; `npm run license-check`
+checks them against the allowed list in scripts/license-check.mjs.

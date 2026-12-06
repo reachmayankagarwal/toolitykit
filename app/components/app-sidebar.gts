@@ -13,21 +13,12 @@ import CanonSidebar from 'delphicanon/components/canon-sidebar';
 import CanonSidebarRow from 'delphicanon/components/canon-sidebar-row';
 import { IconSvg } from 'delphitools-v2/components/icon';
 import './app-sidebar.css';
-import AboutDelphitoolsBody from 'delphitools-v2/components/about-delphitools';
+import AboutBody from 'delphitools-v2/components/about-delphitools';
 import { toolCategories, featuredTools } from 'delphitools-v2/lib/tools';
 import type { Tool, ToolCategory } from 'delphitools-v2/lib/tools';
 import { matchesQuery } from 'delphitools-v2/lib/tool-search';
 import { COMMIT_SHA, PRIDE, VERSION } from 'delphitools-v2/lib/build-flags';
-import { isHalloween } from 'delphitools-v2/lib/hero-art';
 import type SidebarService from 'delphitools-v2/services/sidebar';
-import type MagazineService from 'delphitools-v2/services/magazine';
-import { isPlainClick } from 'delphitools-v2/services/magazine';
-import {
-	navIdFor,
-	opensSection,
-	pageFor,
-	searchDocs,
-} from 'delphitools-v2/lib/canon-docs';
 
 const PAGES = [
 	{ name: 'Home', icon: 'home', href: '/' },
@@ -54,7 +45,6 @@ interface NavRowSignature {
 		icon?: string;
 		href: string;
 		external?: boolean;
-		magazine?: string;
 		description?: string;
 		current?: boolean;
 	};
@@ -63,7 +53,6 @@ interface NavRowSignature {
 
 class NavRow extends Component<NavRowSignature> {
 	@service declare router: RouterService;
-	@service declare magazine: MagazineService;
 
 	get selected() {
 		return (
@@ -77,12 +66,6 @@ class NavRow extends Component<NavRowSignature> {
 	}
 
 	go = (event: MouseEvent) => {
-		if (this.args.magazine) {
-			if (!isPlainClick(event)) return;
-			event.preventDefault();
-			this.magazine.open(this.args.magazine);
-			return;
-		}
 		if (
 			this.args.external ||
 			event.button !== 0 ||
@@ -129,7 +112,6 @@ export default class AppSidebar extends Component {
 	@service declare sidebar: SidebarService;
 
 	@tracked toolSearch = '';
-	@tracked docsSearch = '';
 	@tracked aboutOpen = false;
 
 	openAbout = (event: MouseEvent) => {
@@ -142,57 +124,16 @@ export default class AppSidebar extends Component {
 	};
 
 	pride = PRIDE;
-	halloween = isHalloween();
 	commitSha = COMMIT_SHA;
 	pages = PAGES;
-	opensSection = opensSection;
-
-	get inDocs() {
-		const route = this.router.currentRouteName ?? '';
-		return route === 'canon' || route.startsWith('canon.');
-	}
 
 	get search() {
-		return this.inDocs ? this.docsSearch : this.toolSearch;
+		return this.toolSearch;
 	}
 
 	get query() {
 		return this.search.toLowerCase();
 	}
-
-	get docsSections() {
-		return searchDocs(this.docsSearch);
-	}
-
-	get docsPage() {
-		return navIdFor(
-			pageFor(
-				this.router.currentRouteName,
-				this.router.currentRoute?.params,
-			),
-		);
-	}
-
-	isCurrent = (id: string) =>
-		this.docsSearch.trim() ? undefined : id === this.docsPage;
-
-	reveal = modifier((nav: HTMLElement, [id]: [string | undefined]) => {
-		if (!id) return;
-		const scroller = nav.querySelector<HTMLElement>(
-			'.canon-sidebar-scroll',
-		);
-		const row = nav.querySelector<HTMLElement>(
-			'.canon-sidebar-rows [aria-current="page"]',
-		);
-		if (!scroller || !row) return;
-		const top = row.offsetTop - scroller.offsetTop;
-		if (
-			top < scroller.scrollTop ||
-			top + row.offsetHeight >
-				scroller.scrollTop + scroller.clientHeight
-		)
-			scroller.scrollTop = top - scroller.clientHeight / 3;
-	});
 
 	get featured(): Tool[] {
 		return featuredTools.filter((t) => matchesQuery(t, this.query));
@@ -219,14 +160,11 @@ export default class AppSidebar extends Component {
 	shortcut = navigator.platform.startsWith('Mac') ? '⌘K' : 'Ctrl K';
 
 	onSearch = (event: Event) => {
-		const value = (event.target as HTMLInputElement).value;
-		if (this.inDocs) this.docsSearch = value;
-		else this.toolSearch = value;
+		this.toolSearch = (event.target as HTMLInputElement).value;
 	};
 
 	clearSearch = () => {
-		if (this.inDocs) this.docsSearch = '';
-		else this.toolSearch = '';
+		this.toolSearch = '';
 	};
 
 	searchKey = modifier((input: HTMLInputElement) => {
@@ -253,29 +191,16 @@ export default class AppSidebar extends Component {
 			class="dt-sidebar"
 			@compact={{true}}
 			@collapsed={{false}}
-			aria-label={{if this.inDocs "Docs" "Main"}}
-			{{this.reveal this.docsPage}}
+			aria-label="Main"
 		>
 			<:hero>
 				<div class="dt-sidebar-hero">
-					{{#if this.inDocs}}
-						<NavRow
-							class="dt-docs-back"
-							@name="delphitools"
-							@icon="arrow-left"
-							@href={{this.sidebar.appUrl}}
-						/>
-					{{else}}
 						<LinkTo
 							@route="index"
 							class="dt-brand"
 						>
 							<img
-								src={{if
-									this.halloween
-									"/heroes/garbajcam.png"
-									"/delphi-lowlod.png"
-								}}
+								src="/toolitykit-64.png"
 								width="64"
 								height="64"
 								alt=""
@@ -295,11 +220,7 @@ export default class AppSidebar extends Component {
 											'pride-wordmark'
 										}}"
 								>
-									{{if
-										this.halloween
-										"garbajtools"
-										"delphitools"
-									}}
+									Toolitykit
 								</span>
 								<span
 									class="dt-brand-sub"
@@ -314,10 +235,7 @@ export default class AppSidebar extends Component {
 										{{#if
 											this.pride
 										}}trans
-											rights{{else if
-											this.halloween
-										}}evil
-											tools{{else}}indie
+											rights{{else}}free
 											tools{{/if}}
 									</span>
 									<span
@@ -331,22 +249,13 @@ export default class AppSidebar extends Component {
 								</span>
 							</span>
 						</LinkTo>
-					{{/if}}
 					<div class="dt-search">
 						<IconSvg @name="search" />
 						<input
 							type="search"
 							class="dt-search-input"
-							placeholder={{if
-								this.inDocs
-								"Search docs..."
-								"Search tools..."
-							}}
-							aria-label={{if
-								this.inDocs
-								"Search docs"
-								"Search tools"
-							}}
+							placeholder="Search tools..."
+							aria-label="Search tools"
 							value={{this.search}}
 							{{on
 								"input"
@@ -377,38 +286,6 @@ export default class AppSidebar extends Component {
 				</div>
 			</:hero>
 			<:default>
-				{{#if this.inDocs}}
-					{{#each this.docsSections as |section|}}
-						{{#if section.title}}
-							<CanonHeading
-								@text={{section.title}}
-							/>
-						{{/if}}
-						{{#each
-							section.pages
-							as |page|
-						}}
-							<NavRow
-								@name={{page.title}}
-								@icon={{if
-									(this.opensSection
-										page
-									)
-									page.icon
-								}}
-								@href={{page.url}}
-								@current={{this.isCurrent
-									page.id
-								}}
-							/>
-						{{/each}}
-					{{else}}
-						<output
-							class="dt-nav-empty"
-							aria-live="polite"
-						>No pages</output>
-					{{/each}}
-				{{else}}
 					{{#unless this.query}}
 						{{#each this.pages as |page|}}
 							<NavRow
@@ -455,15 +332,7 @@ export default class AppSidebar extends Component {
 								@name={{tool.name}}
 								@icon={{tool.icon}}
 								@href={{tool.href}}
-								@external={{if
-									tool.magazine
-									false
-									tool.external
-								}}
-								@magazine={{if
-									tool.magazine
-									tool.id
-								}}
+								@external={{tool.external}}
 								@description={{tool.description}}
 							/>
 						{{/each}}
@@ -471,7 +340,7 @@ export default class AppSidebar extends Component {
 
 					{{#unless this.query}}
 						<CanonHeading
-							@text="delphitools"
+							@text="Toolitykit"
 						/>
 						<CanonSidebarRow
 							@title="About"
@@ -487,12 +356,11 @@ export default class AppSidebar extends Component {
 						<CanonDialog
 							class="dt-about"
 							@open={{this.aboutOpen}}
-							@title="About delphitools"
+							@title="About Toolitykit"
 							@onClose={{this.closeAbout}}
 						>
 							<:default>
-								<AboutDelphitoolsBody
-								/>
+								<AboutBody />
 							</:default>
 							<:footer as |close|>
 								<CanonButton
@@ -509,8 +377,12 @@ export default class AppSidebar extends Component {
 							@icon="shield-check"
 							@href="/privacy"
 						/>
+						<NavRow
+							@name="Licenses"
+							@icon="scale"
+							@href="/licenses"
+						/>
 					{{/unless}}
-				{{/if}}
 			</:default>
 		</CanonSidebar>
 	</template>

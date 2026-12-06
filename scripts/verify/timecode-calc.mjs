@@ -161,7 +161,7 @@ check(
 	'the segment font loads',
 	await page.evaluate(async () => {
 		await document.fonts.ready;
-		return document.fonts.check('30px FluoWrite');
+		return document.fonts.check('30px "DSEG14 Classic"');
 	}),
 );
 

@@ -114,14 +114,6 @@
 	height: 12px;
 }
 
-.dt-hero-mascot {
-	display: block;
-	width: 100%;
-	height: 100%;
-	background: currentcolor;
-	mask: url("/mascots/delphi.png") center / contain no-repeat;
-}
-
 /* ios HomeFlipCard tilt */
 .dt-hero-tile:nth-child(3n + 1) {
 	transform: rotate(-2deg);

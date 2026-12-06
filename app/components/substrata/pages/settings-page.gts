@@ -17,6 +17,7 @@ import CanonSegmented from 'delphicanon/components/canon-segmented';
 import CanonSwitch from 'delphicanon/components/canon-switch';
 import CanonTextCell from 'delphicanon/components/canon-text-cell';
 import { IconSvg } from 'delphitools-v2/components/icon';
+import { SOURCE_REPO } from 'delphitools-v2/lib/source';
 import {
 	Cell,
 	Cells,
@@ -68,7 +69,7 @@ import { pageState, type Hand } from './page-state';
 import { ActionTile, flow, Rule } from './drawer-parts';
 
 const BUG_MAILTO = 'mailto:tools@rmv.fyi?subject=substrata%20bug%20report';
-const REPO_URL = 'https://github.com/1612elphi/delphitools';
+const REPO_URL = SOURCE_REPO;
 const GUIDE_DEFAULTS: GuidesPref = {
 	rulers: false,
 	guides: true,
@@ -348,8 +349,8 @@ export default class SettingsPage extends Component<{
 				>
 					<Cell
 						class="sub-pg-back"
-						@label="Back to delphitools"
-						@text="Back to delphitools"
+						@label="Back to Toolitykit"
+						@text="Back to Toolitykit"
 						@icon="arrow-left"
 						@onClick={{this.leave}}
 					/>
@@ -839,7 +840,7 @@ export default class SettingsPage extends Component<{
 								"click"
 								this.openAboutDelphitools
 							}}
-						>About delphitools<IconSvg
+						>About Toolitykit<IconSvg
 								@name="chevron-right"
 							/></button>
 						<a
@@ -859,7 +860,7 @@ export default class SettingsPage extends Component<{
 						<LinkTo
 							@route="index"
 							class="sub-pg-link"
-						>Back to delphitools<IconSvg
+						>Back to Toolitykit<IconSvg
 								@name="arrow-left"
 							/></LinkTo>
 					</div>

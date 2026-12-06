@@ -1,4 +1,4 @@
-// bg-remover end-to-end; ~44 MB model, excluded from npm run verify
+// bg-remover end-to-end; ~88 MB model, excluded from npm run verify
 //
 // Usage: npm start, then node scripts/verify/bg-removal.mjs
 
@@ -14,7 +14,7 @@ import {
 } from './harness.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const SOURCE = join(root, 'public/delphi.png');
+const SOURCE = join(root, 'public/toolitykit.png');
 const MODEL_TIMEOUT_MS = 10 * 60 * 1000;
 
 const { browser, page } = await launch({
@@ -195,7 +195,7 @@ if (outcome === 'done') {
 // dev uses jsdelivr ort runtime; prod self-hosts (see lib/jxl.ts)
 check(
 	'the weights came from the hub',
-	requests.some((url) => /huggingface\.co.*RMBG-1\.4/.test(url)),
+	requests.some((url) => /huggingface\.co.*ormbg-ONNX/.test(url)),
 	'or from the browser cache on a warm run',
 );
 

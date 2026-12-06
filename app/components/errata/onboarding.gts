@@ -25,22 +25,22 @@ const SLIDES = (
 	[
 		{
 			id: 'hello',
-			art: '/errata/onboarding/hello.webp',
+			art: '/onboarding/hello.svg',
 			text: "Hi, welcome to Errata. This new suite contains a document editor and a document writer. You can edit PDFs, for real, and write text documents. It's still in early access.",
 		},
 		{
 			id: 'local',
-			art: '/substrata/onboarding/local.webp',
-			text: 'Like everything else in delphitools, it runs entirely in your browser. As a result, your computer is pretty important to performance. A long document might be pretty slow on your machine.',
+			art: '/onboarding/local.svg',
+			text: 'Like everything else in Toolitykit, it runs entirely in your browser. As a result, your computer is pretty important to performance. A long document might be pretty slow on your machine.',
 		},
 		{
 			id: 'private',
-			art: '/substrata/onboarding/private.webp',
+			art: '/onboarding/private.svg',
 			text: "It's also completely private by design. Nothing is sent anywhere, least of all your documents. It's also open source, so I can prove this.",
 		},
 		{
 			id: 'storage',
-			art: '/substrata/onboarding/still-private.webp',
+			art: '/onboarding/still-private.svg',
 			storage: true,
 			text: "If you want your documents to be kept in this browser, you have to turn on LocalStorage. Errata works fine without this, but you'll have to export what you want to keep.",
 		},
@@ -51,7 +51,7 @@ const SLIDES = (
 		},
 		{
 			id: 'beta',
-			art: '/substrata/onboarding/not-finished.webp',
+			art: '/onboarding/not-finished.svg',
 			text: 'Errata is still in early access. Please report bugs to tools@rmv.fyi. Thanks for being here this early.',
 		},
 	] satisfies Slide[] as Slide[]
