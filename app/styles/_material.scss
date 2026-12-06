@@ -1,0 +1,157 @@
+// Material 3 shape and surface layer over the UI kit's flush, hairline
+// cells. Loaded last so it wins over the kit and the app defaults.
+// Kept in one file so upstream merges of the kit stay untouched.
+
+html:root {
+	// softer dividers between cells (Material outline-variant)
+	--canon-border: #e3e1ec;
+	--m-shape-s: 8px;
+	--m-shape-m: 12px;
+	--m-shape-l: 16px;
+	--m-shape-xl: 28px;
+	--m-elev-1: 0 1px 2px rgb(27 27 33 / 12%), 0 1px 3px 1px rgb(27 27 33 / 6%);
+	--m-elev-2: 0 1px 2px rgb(27 27 33 / 18%), 0 2px 6px 2px rgb(27 27 33 / 12%);
+}
+
+html.dark:root {
+	--canon-border: #34343b;
+	--m-elev-1: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+	--m-elev-2: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:root:not(.light) {
+		--canon-border: #34343b;
+	}
+}
+
+// html prefix: beats component stylesheets that load after this one
+html {
+	// grouped cells become rounded cards; the hairline gaps stay as dividers
+	.canon-rows,
+	.canon-grid,
+	.canon-drop-zone,
+	.canon-tiles,
+	.canon-dual-list {
+		overflow: clip;
+		border-radius: var(--m-shape-l);
+	}
+
+	// a group inside a group keeps square corners
+	:is(.canon-rows, .canon-grid, .canon-drop-zone)
+		:is(.canon-rows, .canon-grid, .canon-drop-zone) {
+		border-radius: 0;
+	}
+
+	// buttons that stand on their own are full pills
+	.canon-button--filled:not(:is(.canon-rows, .canon-grid) *),
+	.canon-button--primary:not(:is(.canon-rows, .canon-grid) *),
+	.canon-button--secondary:not(:is(.canon-rows, .canon-grid) *) {
+		border-radius: 100px;
+	}
+
+	.canon-text-input,
+	.canon-text-area,
+	.canon-dialog,
+	.canon-popover,
+	.canon-menu,
+	.canon-toast {
+		border-radius: var(--m-shape-m);
+	}
+
+	.canon-dialog,
+	.canon-popover,
+	.canon-menu {
+		overflow: clip;
+		box-shadow: var(--m-elev-2);
+	}
+
+	// navigation drawer: active item is a pill in the secondary container
+	.dt-sidebar .canon-sidebar-row {
+		inline-size: calc(100% - 16px);
+		margin-inline: 8px;
+		border-radius: 100px;
+		gap: 0;
+	}
+
+	.dt-sidebar .canon-sidebar-row[aria-current="page"] {
+		--canon-sidebar-cell: var(--accent);
+		--canon-sidebar-glyph: var(--accent-foreground);
+
+		color: var(--accent-foreground);
+		font-weight: 600;
+	}
+
+	.dt-sidebar .canon-sidebar-row[aria-current="page"]:focus-visible {
+		outline-color: var(--canon-primary);
+	}
+
+	.dt-sidebar .canon-sidebar-row-icon,
+	.dt-sidebar .canon-sidebar-row-title {
+		background: transparent;
+	}
+
+	.dt-sidebar .canon-sidebar-row {
+		background: var(--canon-sidebar-cell);
+	}
+
+	@media (hover: hover) {
+		.dt-sidebar .canon-sidebar-row:hover:not([aria-current="page"]) {
+			--canon-sidebar-cell: color-mix(
+				in srgb,
+				var(--canon-foreground) 8%,
+				transparent
+			);
+		}
+	}
+
+	// search bar: Material search field
+	.dt-omni {
+		overflow: clip;
+		border: 0;
+		border-radius: var(--m-shape-xl);
+		background: var(--muted);
+		box-shadow: none;
+	}
+
+	.dt-omni:focus-within {
+		box-shadow: 0 0 0 2px var(--canon-primary);
+	}
+
+	.dt-search {
+		border-radius: var(--m-shape-xl);
+	}
+
+	// tool grid: separate elevated cards
+	.dt-grid.canon-grid {
+		gap: 12px;
+		padding: 0;
+		overflow: visible;
+		border-radius: 0;
+		background: transparent;
+	}
+
+	.dt-cell {
+		border-radius: var(--m-shape-l);
+		box-shadow: var(--m-elev-1);
+		transition: box-shadow 150ms;
+	}
+
+	@media (hover: hover) {
+		.dt-cell:hover {
+			box-shadow: var(--m-elev-2);
+		}
+	}
+
+	// top app bar: no hairline, surface tone instead
+	.dt-bar {
+		border-block-end: 0;
+		background: var(--background);
+	}
+
+	.dt-bar > .canon-button {
+		border-inline-start: 0;
+		border-radius: 100px;
+		min-inline-size: 48px;
+	}
+}
