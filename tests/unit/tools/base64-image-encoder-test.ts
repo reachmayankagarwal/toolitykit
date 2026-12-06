@@ -38,7 +38,7 @@ module('Unit | Tool | base64-image-encoder', function () {
 			'iVBOR',
 		);
 		assert.strictEqual(
-			atob(idleText).slice(0, 19),
+			atob(idleText).slice(0, 18),
 			'Toolitykit base64 ',
 		);
 	});
