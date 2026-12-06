@@ -19,8 +19,21 @@ import {
 } from 'delphitools-v2/lib/tools';
 import AppFooter from 'delphitools-v2/components/app-footer';
 
-const PAGES: Record<string, { title: string; icon: string }> = {
+const PAGES: Record<
+	string,
+	{ title: string; icon: string; description?: string }
+> = {
 	index: { title: 'Home', icon: 'home' },
+	editor: {
+		title: 'Substrata',
+		icon: 'substrata',
+		description: 'Image editor',
+	},
+	errata: {
+		title: 'Errata',
+		icon: 'errata',
+		description: 'Document editor',
+	},
 	workflows: { title: 'Workflows', icon: 'workflow' },
 	experiments: { title: 'Experiments', icon: 'flask-conical' },
 	licenses: { title: 'Licenses', icon: 'scale' },
@@ -36,10 +49,15 @@ export default class ApplicationTemplate extends Component {
 		return this.router.currentRouteName === 'index';
 	}
 
+	/** Full-height editors: they fill the page under the top bar. */
+	get isEditor() {
+		return ['editor', 'errata'].includes(
+			this.router.currentRouteName ?? '',
+		);
+	}
+
 	get isBare() {
 		return [
-			'editor',
-			'errata',
 			'workflow',
 			'not-found',
 			'privacy',
@@ -172,6 +190,7 @@ export default class ApplicationTemplate extends Component {
 						id="main-content"
 						tabindex="-1"
 						class="dt-main
+							{{if this.isEditor 'is-editor'}}
 							{{if
 								this.flow.finale
 								'is-behind'
@@ -183,7 +202,9 @@ export default class ApplicationTemplate extends Component {
 						{{this.flow.main}}
 					>
 						{{outlet}}
-						<AppFooter />
+						{{#unless this.isEditor}}
+							<AppFooter />
+						{{/unless}}
 					</main>
 					<CanonToast />
 				</div>

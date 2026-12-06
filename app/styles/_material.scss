@@ -154,4 +154,21 @@ html {
 		border-radius: 100px;
 		min-inline-size: 48px;
 	}
+
+	// Substrata and Errata sit inside the app shell, under the same top bar
+	.dt-main.is-editor {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.dt-main.is-editor > .sub-editor-viewport {
+		position: relative;
+		inset: auto;
+		flex: 1;
+		min-block-size: 0;
+		block-size: auto;
+		inline-size: 100%;
+	}
 }
