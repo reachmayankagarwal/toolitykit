@@ -9,7 +9,7 @@ import CanonButton from 'delphicanon/components/canon-button';
 import CanonToast from 'delphicanon/components/canon-toast';
 import AppSidebar from 'delphitools-v2/components/app-sidebar';
 import AppTab from 'delphitools-v2/components/app-tab';
-import BandTape, { TapeShuffle } from 'delphitools-v2/components/band-tape';
+import { LinkTo } from '@ember/routing';
 import ColourNotationSelector from 'delphitools-v2/components/colour-notation-selector';
 import FlowState from 'delphitools-v2/components/flow-state';
 import { IconSvg } from 'delphitools-v2/components/icon';
@@ -31,6 +31,10 @@ export default class ApplicationTemplate extends Component {
 	@service declare flow: FlowService;
 	@service declare sidebar: SidebarService;
 	@service declare theme: ThemeService;
+
+	get isHome() {
+		return this.router.currentRouteName === 'index';
+	}
 
 	get isBare() {
 		return [
@@ -100,13 +104,21 @@ export default class ApplicationTemplate extends Component {
 					<AppSidebar />
 				</div>
 				<div class="dt-sheet">
-					<BandTape />
 					<AppTab
 						@title={{this.page.title}}
 						@icon={{this.page.icon}}
 					/>
 					<header class="dt-bar">
-						<TapeShuffle />
+						{{#unless this.isHome}}
+							<LinkTo
+								@route="index"
+								class="dt-bar-home"
+								aria-label="Home"
+								title="Home"
+							>
+								<IconSvg @name="home" />
+							</LinkTo>
+						{{/unless}}
 						<span class="dt-bar-heading">
 							<span
 								class="dt-bar-title"

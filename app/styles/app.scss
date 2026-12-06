@@ -40,6 +40,23 @@
 	font-display: swap;
 }
 
+// Material type: Roboto Flex (OFL), variable weight
+@font-face {
+	font-family: "Roboto Flex";
+	src: url("/fonts/RobotoFlex-latin.woff2") format("woff2");
+	font-weight: 100 1000;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Roboto Flex";
+	src: url("/fonts/RobotoFlex-latin-ext.woff2") format("woff2");
+	font-weight: 100 1000;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 // segment display face for --canon-segment-font; the kit ships no font files
 @font-face {
 	font-family: "DSEG14 Classic";
@@ -51,13 +68,13 @@ html:root {
 	--canon-segment-font:
 		"DSEG14 Classic", ui-monospace, "Cascadia Mono", menlo, monaco,
 		consolas, monospace;
-	--canon-font: "Open Sans Condensed", system-ui, sans-serif;
+	--canon-font: "Roboto Flex", roboto, system-ui, sans-serif;
 	--canon-mono-font: #{crayon.font-family("mono")};
 	--canon-text-title2: 22px;
 	--canon-text-title3: 20px;
-	--canon-text-body: 17px;
-	--canon-text-callout: 16px;
-	--canon-text-subheadline: 15px;
+	--canon-text-body: 16px;
+	--canon-text-callout: 15px;
+	--canon-text-subheadline: 14px;
 	--canon-text-footnote: 13px;
 	--canon-text-caption: 12px;
 	--canon-text-big-number: 36px;
@@ -66,7 +83,7 @@ html:root {
 // crayon pins body to its static sans stack
 body {
 	font-family: var(--canon-font);
-	letter-spacing: 0.01em;
+	letter-spacing: 0;
 }
 
 // form controls reset letter-spacing to normal
@@ -107,94 +124,148 @@ html.classic:root {
 	font-display: swap;
 }
 
-:root {
-	--radius: 0;
-	--background: oklch(0.97 0.02 90);
-	--foreground: oklch(0.25 0.05 140);
-	--card: oklch(0.98 0.015 90);
-	--card-foreground: oklch(0.25 0.05 140);
-	--popover: oklch(0.98 0.015 90);
-	--popover-foreground: oklch(0.25 0.05 140);
-	--primary: oklch(0.45 0.12 145);
-	--primary-foreground: oklch(0.97 0.02 90);
-	--secondary: oklch(0.94 0.025 90);
-	--secondary-foreground: oklch(0.35 0.08 145);
-	--muted: oklch(0.93 0.02 90);
-	--muted-foreground: oklch(0.5 0.04 140);
-	--accent: oklch(0.91 0.04 95);
-	--accent-foreground: oklch(0.35 0.08 145);
-	--destructive: oklch(0.55 0.2 25);
-	--border: oklch(0.88 0.03 95);
-	--input: oklch(0.88 0.03 95);
-	--ring: oklch(0.45 0.12 145);
-	--chart-1: oklch(0.45 0.12 145);
-	--chart-2: oklch(0.55 0.1 180);
-	--chart-3: oklch(0.6 0.12 90);
-	--chart-4: oklch(0.5 0.08 200);
-	--chart-5: oklch(0.55 0.1 120);
-	--sidebar: oklch(0.96 0.025 92);
-	--sidebar-foreground: oklch(0.25 0.05 140);
-	--sidebar-primary: oklch(0.45 0.12 145);
-	--sidebar-primary-foreground: oklch(0.97 0.02 90);
-	--sidebar-accent: oklch(0.91 0.04 95);
-	--sidebar-accent-foreground: oklch(0.35 0.08 145);
-	--sidebar-border: oklch(0.88 0.03 95);
-	--sidebar-ring: oklch(0.45 0.12 145);
+// Material 3 colour roles from the Toolitykit seed (#4052d6)
+html:root {
+	--radius: 12px;
+	--background: #fbf8ff;
+	--foreground: #1b1b21;
+	--card: #fff;
+	--card-foreground: #1b1b21;
+	--popover: #fff;
+	--popover-foreground: #1b1b21;
+	--primary: #4052d6;
+	--primary-foreground: #fff;
+	--secondary: #f5f2fa;
+	--secondary-foreground: #1b1b21;
+	--muted: #e9e7ef;
+	--muted-foreground: #46464f;
+	--accent: #dfe0ff;
+	--accent-foreground: #00105c;
+	--destructive: #ba1a1a;
+	--border: #c7c5d0;
+	--input: #c7c5d0;
+	--ring: #4052d6;
+	--chart-1: #4052d6;
+	--chart-2: #1e9e62;
+	--chart-3: #e0573f;
+	--chart-4: #a34fc2;
+	--chart-5: #e08a1e;
+	--sidebar: #f5f2fa;
+	--sidebar-foreground: #1b1b21;
+	--sidebar-primary: #4052d6;
+	--sidebar-primary-foreground: #fff;
+	--sidebar-accent: #dfe0ff;
+	--sidebar-accent-foreground: #00105c;
+	--sidebar-border: #e3e1ec;
+	--sidebar-ring: #4052d6;
+
+	// the kit's own tokens, mapped to the same Material roles
+	--canon-background: #fbf8ff;
+	--canon-foreground: #1b1b21;
+	--canon-card: #fff;
+	--canon-muted: #efedf4;
+	--canon-muted-foreground: #46464f;
+	--canon-secondary-foreground: #2c2c33;
+	--canon-accent-bg: #dfe0ff;
+	--canon-border: #c7c5d0;
+	--canon-primary: #4052d6;
+	--canon-primary-foreground: #fff;
+	--canon-destructive: #ba1a1a;
+	--canon-heading-background: #f5f2fa;
 }
 
-.dark {
-	--background: oklch(0.18 0.03 145);
-	--foreground: oklch(0.92 0.025 90);
-	--card: oklch(0.22 0.035 145);
-	--card-foreground: oklch(0.92 0.025 90);
-	--popover: oklch(0.22 0.035 145);
-	--popover-foreground: oklch(0.92 0.025 90);
-	--primary: oklch(0.75 0.1 95);
-	--primary-foreground: oklch(0.2 0.04 145);
-	--secondary: oklch(0.25 0.035 145);
-	--secondary-foreground: oklch(0.88 0.02 90);
-	--muted: oklch(0.25 0.03 145);
-	--muted-foreground: oklch(0.65 0.04 100);
-	--accent: oklch(0.28 0.04 145);
-	--accent-foreground: oklch(0.88 0.02 90);
-	--destructive: oklch(0.6 0.18 25);
-	--border: oklch(0.3 0.04 145);
-	--input: oklch(0.3 0.04 145);
-	--ring: oklch(0.75 0.1 95);
-	--chart-1: oklch(0.7 0.1 145);
-	--chart-2: oklch(0.65 0.08 180);
-	--chart-3: oklch(0.75 0.1 95);
-	--chart-4: oklch(0.6 0.06 200);
-	--chart-5: oklch(0.65 0.08 120);
-	--sidebar: oklch(0.2 0.035 145);
-	--sidebar-foreground: oklch(0.92 0.025 90);
-	--sidebar-primary: oklch(0.75 0.1 95);
-	--sidebar-primary-foreground: oklch(0.2 0.04 145);
-	--sidebar-accent: oklch(0.28 0.04 145);
-	--sidebar-accent-foreground: oklch(0.88 0.02 90);
-	--sidebar-border: oklch(0.3 0.04 145);
-	--sidebar-ring: oklch(0.75 0.1 95);
+@media (prefers-color-scheme: dark) {
+	html:root:not(.light) {
+		--background: #121318;
+		--foreground: #e4e1e9;
+		--card: #1b1b21;
+		--card-foreground: #e4e1e9;
+		--popover: #1f1f25;
+		--popover-foreground: #e4e1e9;
+		--primary: #bbc3ff;
+		--primary-foreground: #0f2283;
+		--secondary: #1b1b21;
+		--secondary-foreground: #e4e1e9;
+		--muted: #292a2f;
+		--muted-foreground: #c7c5d0;
+		--accent: #2c3dc1;
+		--accent-foreground: #dfe0ff;
+		--destructive: #ffb4ab;
+		--border: #46464f;
+		--input: #46464f;
+		--ring: #bbc3ff;
+		--chart-1: #bbc3ff;
+		--chart-2: #7fd9a6;
+		--chart-3: #ffb4a1;
+		--chart-4: #e8b3ff;
+		--chart-5: #ffb870;
+		--sidebar: #1b1b21;
+		--sidebar-foreground: #e4e1e9;
+		--sidebar-primary: #bbc3ff;
+		--sidebar-primary-foreground: #0f2283;
+		--sidebar-accent: #2c3dc1;
+		--sidebar-accent-foreground: #dfe0ff;
+		--sidebar-border: #34343b;
+		--sidebar-ring: #bbc3ff;
+		--canon-background: #121318;
+		--canon-foreground: #e4e1e9;
+		--canon-card: #1b1b21;
+		--canon-muted: #1f1f25;
+		--canon-muted-foreground: #c7c5d0;
+		--canon-secondary-foreground: #d6d4de;
+		--canon-accent-bg: #2c3dc1;
+		--canon-border: #46464f;
+		--canon-primary: #bbc3ff;
+		--canon-primary-foreground: #0f2283;
+		--canon-destructive: #ffb4ab;
+		--canon-heading-background: #1b1b21;
+	}
 }
 
-// the Garbajtools green; light mode darkens it to 5.9:1 on the background
-html.halloween:root {
-	--canon-primary: rgb(63 106 2);
-	--canon-primary-foreground: color(srgb 0.98 0.961 0.902);
-	--primary: rgb(63 106 2);
-	--primary-foreground: color(srgb 0.98 0.961 0.902);
-	--sidebar-primary: rgb(63 106 2);
-	--sidebar-primary-foreground: color(srgb 0.98 0.961 0.902);
-	--sidebar-ring: rgb(63 106 2);
-}
-
-html.halloween.dark:root {
-	--canon-primary: rgb(126 211 3);
-	--canon-primary-foreground: rgb(12 26 0);
-	--primary: rgb(126 211 3);
-	--primary-foreground: rgb(12 26 0);
-	--sidebar-primary: rgb(126 211 3);
-	--sidebar-primary-foreground: rgb(12 26 0);
-	--sidebar-ring: rgb(126 211 3);
+html.dark:root {
+	--background: #121318;
+	--foreground: #e4e1e9;
+	--card: #1b1b21;
+	--card-foreground: #e4e1e9;
+	--popover: #1f1f25;
+	--popover-foreground: #e4e1e9;
+	--primary: #bbc3ff;
+	--primary-foreground: #0f2283;
+	--secondary: #1b1b21;
+	--secondary-foreground: #e4e1e9;
+	--muted: #292a2f;
+	--muted-foreground: #c7c5d0;
+	--accent: #2c3dc1;
+	--accent-foreground: #dfe0ff;
+	--destructive: #ffb4ab;
+	--border: #46464f;
+	--input: #46464f;
+	--ring: #bbc3ff;
+	--chart-1: #bbc3ff;
+	--chart-2: #7fd9a6;
+	--chart-3: #ffb4a1;
+	--chart-4: #e8b3ff;
+	--chart-5: #ffb870;
+	--sidebar: #1b1b21;
+	--sidebar-foreground: #e4e1e9;
+	--sidebar-primary: #bbc3ff;
+	--sidebar-primary-foreground: #0f2283;
+	--sidebar-accent: #2c3dc1;
+	--sidebar-accent-foreground: #dfe0ff;
+	--sidebar-border: #34343b;
+	--sidebar-ring: #bbc3ff;
+	--canon-background: #121318;
+	--canon-foreground: #e4e1e9;
+	--canon-card: #1b1b21;
+	--canon-muted: #1f1f25;
+	--canon-muted-foreground: #c7c5d0;
+	--canon-secondary-foreground: #d6d4de;
+	--canon-accent-bg: #2c3dc1;
+	--canon-border: #46464f;
+	--canon-primary: #bbc3ff;
+	--canon-primary-foreground: #0f2283;
+	--canon-destructive: #ffb4ab;
+	--canon-heading-background: #1b1b21;
 }
 
 html {
@@ -720,6 +791,34 @@ body {
 	min-block-size: var(--canon-row-height);
 	padding-inline-start: var(--canon-panel-padding);
 	border-block-end: var(--canon-hairline) solid var(--canon-border);
+}
+
+// Material top app bar: a 40 px round icon button back to Home
+.dt-bar-home {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	align-self: center;
+	inline-size: 40px;
+	block-size: 40px;
+	margin-inline: -8px 8px;
+	border-radius: 50%;
+	color: var(--canon-foreground);
+
+	&:hover {
+		background: color-mix(in srgb, var(--canon-foreground) 8%, transparent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--canon-primary);
+		outline-offset: 2px;
+	}
+
+	svg {
+		inline-size: 24px;
+		block-size: 24px;
+	}
 }
 
 .dt-bar-heading {

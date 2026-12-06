@@ -57,6 +57,10 @@ These files are the work of others and keep their own licenses.
   public/fonts/Iosevka-400.woff2, Iosevka-700.woff2
       Iosevka (Renzhi Li), SIL Open Font License 1.1.
 
+  public/fonts/RobotoFlex-latin.woff2, RobotoFlex-latin-ext.woff2
+      Roboto Flex (The Roboto Flex Project Authors), SIL Open Font License
+      1.1; see RobotoFlex-OFL.txt.
+
   public/fonts/DSEG14Classic-Regular.woff2
       DSEG (keshikan), SIL Open Font License 1.1; see DSEG-OFL.txt.
 
