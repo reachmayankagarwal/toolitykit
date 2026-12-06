@@ -131,6 +131,7 @@ import iHardDrive from '../icons/hard-drive.svg?raw';
 import iHash from '../icons/hash.svg?raw';
 import iHighlighter from '../icons/highlighter.svg?raw';
 import iHome from '../icons/home.svg?raw';
+import iHamburger from '../icons/hamburger.svg?raw';
 import iImage from '../icons/image.svg?raw';
 import iImagePlus from '../icons/image-plus.svg?raw';
 import iImages from '../icons/images.svg?raw';
@@ -393,6 +394,7 @@ export const icons: Record<string, string> = {
 	'hard-drive': iHardDrive,
 	hash: iHash,
 	highlighter: iHighlighter,
+	hamburger: iHamburger,
 	home: iHome,
 	image: iImage,
 	'image-plus': iImagePlus,

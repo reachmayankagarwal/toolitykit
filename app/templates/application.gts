@@ -114,7 +114,7 @@ export default class ApplicationTemplate extends Component {
 							aria-controls="dt-drawer"
 							{{on "click" this.sidebar.toggle}}
 						>
-							<IconSvg @name="menu" />
+							<IconSvg @name="hamburger" />
 						</button>
 						{{#unless this.isHome}}
 							<LinkTo
