@@ -1,6 +1,4 @@
 import Component from '@glimmer/component';
-import { service } from '@ember/service';
-import type RouterService from '@ember/routing/router-service';
 import type { TOC } from '@ember/component/template-only';
 import { tracked } from '@glimmer/tracking';
 import { fn } from '@ember/helper';
@@ -125,12 +123,6 @@ function toolTitle(tool: ToolEntry): string {
 }
 
 export default class ErrataShell extends Component {
-	@service declare router: RouterService;
-
-	goHome = () => {
-		void this.router.transitionTo('index');
-	};
-
 	@tracked width = 1400;
 	@tracked height = 1000;
 	@tracked pagesChoice: boolean | null = null;
@@ -884,11 +876,6 @@ export default class ErrataShell extends Component {
 					@small={{true}}
 				>
 					<Cell
-						@label="Home"
-						@icon="home"
-						@onClick={{this.goHome}}
-					/>
-					<Cell
 						@label="Menu"
 						@icon="menu"
 						@selected={{this.menuOpen}}
@@ -961,12 +948,6 @@ export default class ErrataShell extends Component {
 			{{else}}
 				<div class="sub-ed-column">
 					<Cells class="sub-ed-stack">
-						<Cell
-							@tip="left"
-							@label="Home"
-							@icon="home"
-							@onClick={{this.goHome}}
-						/>
 						<Cell
 							@tip="left"
 							@label="Menu"
