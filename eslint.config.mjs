@@ -34,6 +34,7 @@ export default defineConfig([
 	// vendored assets
 	globalIgnores([
 		'dist/',
+		'resources/',
 		'coverage/',
 		'public/jxl/',
 		'public/compress/',
@@ -54,6 +55,10 @@ export default defineConfig([
 	{
 		linterOptions: {
 			reportUnusedDisableDirectives: 'error',
+		},
+		// best-effort storage and parsing swallow errors on purpose
+		rules: {
+			'no-empty': ['error', { allowEmptyCatch: true }],
 		},
 	},
 	{

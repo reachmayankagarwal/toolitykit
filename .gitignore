@@ -65,3 +65,6 @@ CLAUDE.md
 
 # affinity design files, local only
 /*.af
+
+# local reference checkouts, never committed
+/resources/

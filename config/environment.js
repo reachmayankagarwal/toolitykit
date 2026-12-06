@@ -14,7 +14,9 @@ module.exports = function (environment) {
 		APP: {},
 	};
 
-	if (environment === 'development') {}
+	if (environment === 'development') {
+		// no development overrides
+	}
 
 	if (environment === 'test') {
 		// testem requires no location
@@ -27,7 +29,9 @@ module.exports = function (environment) {
 		ENV.APP.autoboot = false;
 	}
 
-	if (environment === 'production') {}
+	if (environment === 'production') {
+		// no production overrides
+	}
 
 	return ENV;
 };
