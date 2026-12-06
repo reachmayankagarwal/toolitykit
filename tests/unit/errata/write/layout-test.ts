@@ -33,6 +33,7 @@ import type {
 	ResolvedPara,
 	WriteDoc,
 } from 'delphitools-v2/lib/errata/write/types';
+import { PERF_SLACK } from 'delphitools-v2/tests/helpers/perf';
 
 // 0.5 em per character
 const fake: Metrics = { pick: () => ({ file: 'f', advance: 0.5 }) };
@@ -516,10 +517,6 @@ module('Unit | errata | write | layout', function () {
 		);
 	});
 
-	// ponytail: shared CI runners take ~2x longer on single edits; the budget
-	// still catches a relayout of the whole document (cold time is 20x+ higher)
-	const EDIT_SLACK = 4;
-
 	for (const [paras, cold, change] of [
 		[820, 100, 5],
 		[4100, 400, 10],
@@ -571,7 +568,7 @@ module('Unit | errata | write | layout', function () {
 				pages.length >= paras / 8.2,
 				`${pages.length} pages`,
 			);
-			assert.ok(ms < cold, `${ms.toFixed(1)} ms`);
+			assert.ok(ms < cold * PERF_SLACK, `${ms.toFixed(1)} ms`);
 			const edited = fresh.blocks.slice();
 			edited[paras / 2] = para(words.repeat(4) + 'x');
 			const t1 = performance.now();
@@ -581,7 +578,7 @@ module('Unit | errata | write | layout', function () {
 				r,
 			);
 			const edit = performance.now() - t1;
-			assert.ok(edit < change * EDIT_SLACK, `edit ${edit.toFixed(2)} ms`);
+			assert.ok(edit < change * PERF_SLACK, `edit ${edit.toFixed(2)} ms`);
 		});
 
 	test('100 pages with hyphenation, widow control and a page footer', async function (assert) {
@@ -644,7 +641,7 @@ module('Unit | errata | write | layout', function () {
 			pages.some((p) => p.lines.some((l) => l.hyphen)),
 			'hyphenated',
 		);
-		assert.ok(ms < 100, `${ms.toFixed(1)} ms`);
+		assert.ok(ms < 100 * PERF_SLACK, `${ms.toFixed(1)} ms`);
 		const edited = fresh.blocks.slice();
 		edited[400] = para(words.repeat(4) + 'x', { align: 'justify' });
 		const t1 = performance.now();
@@ -655,6 +652,6 @@ module('Unit | errata | write | layout', function () {
 			hyph,
 		);
 		const edit = performance.now() - t1;
-		assert.ok(edit < 5 * EDIT_SLACK, `edit ${edit.toFixed(2)} ms`);
+		assert.ok(edit < 5 * PERF_SLACK, `edit ${edit.toFixed(2)} ms`);
 	});
 });

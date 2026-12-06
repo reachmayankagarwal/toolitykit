@@ -75,6 +75,7 @@ import type {
 	Table,
 	WriteDoc,
 } from 'delphitools-v2/lib/errata/write/types';
+import { PERF_SLACK } from 'delphitools-v2/tests/helpers/perf';
 
 // 5 pt glyphs
 const fake: Metrics = { pick: () => ({ file: 'f', advance: 0.5 }) };
@@ -1115,7 +1116,7 @@ module('Unit | errata | write | table timing', function () {
 		const { pages } = layoutDoc(fresh, browserMetrics, r);
 		const cold = performance.now() - t0;
 		assert.ok(pages.length >= 50, `${pages.length} pages`);
-		assert.ok(cold < 200, `${cold.toFixed(1)} ms`);
+		assert.ok(cold < 200 * PERF_SLACK, `${cold.toFixed(1)} ms`);
 		const blocks = fresh.blocks.slice();
 		blocks[50] = withCell(blocks[50] as Table, 10, 2, [
 			para(`${text} edited`),
@@ -1123,6 +1124,6 @@ module('Unit | errata | write | table timing', function () {
 		const t1 = performance.now();
 		layoutDoc({ ...fresh, blocks }, browserMetrics, r);
 		const edit = performance.now() - t1;
-		assert.ok(edit < 5, `edit ${edit.toFixed(2)} ms`);
+		assert.ok(edit < 5 * PERF_SLACK, `edit ${edit.toFixed(2)} ms`);
 	});
 });

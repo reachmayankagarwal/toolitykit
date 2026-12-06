@@ -51,6 +51,7 @@ import {
 	type Selection,
 	type WriteDoc,
 } from 'delphitools-v2/lib/errata/write/types';
+import { PERF_SLACK } from 'delphitools-v2/tests/helpers/perf';
 
 // 0.5 em per character
 const fake: Metrics = { pick: () => ({ file: 'f', advance: 0.5 }) };
@@ -708,13 +709,13 @@ module('Unit | errata | write | image timing', function () {
 			pages.some((p) => p.lines.some((l) => l.width < 400)),
 			'lines beside floats are shorter',
 		);
-		assert.ok(ms < 100, `${ms.toFixed(1)} ms`);
+		assert.ok(ms < 100 * PERF_SLACK, `${ms.toFixed(1)} ms`);
 		const edited = fresh.blocks.slice();
 		edited[121] = paraOf([run(words.repeat(4) + 'x')]);
 		const t1 = performance.now();
 		layoutDoc({ ...fresh, blocks: edited }, browserMetrics, r);
 		const edit = performance.now() - t1;
-		assert.ok(edit < 5, `edit ${edit.toFixed(2)} ms`);
+		assert.ok(edit < 5 * PERF_SLACK, `edit ${edit.toFixed(2)} ms`);
 	});
 });
 

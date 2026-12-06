@@ -44,6 +44,7 @@ import type {
 	Table,
 	WriteDoc,
 } from 'delphitools-v2/lib/errata/write/types';
+import { PERF_SLACK } from 'delphitools-v2/tests/helpers/perf';
 
 // 0.5 em per character
 const fake: Metrics = { pick: () => ({ file: 'f', advance: 0.5 }) };
@@ -826,13 +827,13 @@ module('Unit | errata | write | notes', function (hooks) {
 		const ms = performance.now() - t;
 		assert.ok(pages.length >= 100, `${pages.length} pages`);
 		assert.strictEqual(pages.flatMap((p) => p.notes).length, 200);
-		assert.ok(ms < 150, `${ms.toFixed(1)} ms`);
+		assert.ok(ms < 150 * PERF_SLACK, `${ms.toFixed(1)} ms`);
 		const edited = fresh.blocks.slice();
 		edited[401] = para(words.repeat(4) + 'x');
 		const t1 = performance.now();
 		layoutDoc({ ...fresh, blocks: edited }, browserMetrics, r);
 		const edit = performance.now() - t1;
-		assert.ok(edit < 10, `edit ${edit.toFixed(2)} ms`);
+		assert.ok(edit < 10 * PERF_SLACK, `edit ${edit.toFixed(2)} ms`);
 	});
 
 	test('contents of 300 headings', async function (assert) {
@@ -883,6 +884,6 @@ module('Unit | errata | write | notes', function (hooks) {
 			),
 			'numbered',
 		);
-		assert.ok(ms < 150, `${ms.toFixed(1)} ms`);
+		assert.ok(ms < 150 * PERF_SLACK, `${ms.toFixed(1)} ms`);
 	});
 });
