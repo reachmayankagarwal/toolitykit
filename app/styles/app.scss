@@ -6,7 +6,7 @@
 @use "substrata/shared";
 @use "substrata/shell";
 
-// open sans pinned wdth 75, wght 400–700
+// open sans pinned wdth 75, wght 400â€“700
 @font-face {
 	font-family: "Open Sans Condensed";
 	src: url("/fonts/OpenSansCondensedV.woff2") format("woff2");
@@ -797,6 +797,10 @@ body {
 // Material top app bar: a 40 px round icon button back to Home
 .dt-bar-home {
 	display: inline-flex;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
 	flex: none;
 	align-items: center;
 	justify-content: center;
@@ -809,6 +813,10 @@ body {
 
 	&:hover {
 		background: color-mix(in srgb, var(--canon-foreground) 8%, transparent);
+	}
+
+	.dt-bar-menu + & {
+		margin-inline-start: 0;
 	}
 
 	&:focus-visible {
@@ -863,68 +871,6 @@ body {
 	font-size: var(--canon-text-footnote);
 }
 
-// FanItemView: 16 corners, 12 concave fillets where it meets the page
-.dt-tab {
-	position: absolute;
-	z-index: 2;
-	inset-block-end: 16px;
-	inset-inline-end: 100%;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 8px;
-	inline-size: 44px;
-	max-block-size: 50%;
-	padding: 12px 0 14px;
-	border: var(--dt-rule-width) solid var(--dt-rule);
-	border-inline-end: 0;
-	border-start-start-radius: 16px;
-	border-end-start-radius: 16px;
-	background: var(--dt-tab-fill, var(--canon-background));
-	color: var(--canon-foreground);
-	font: inherit;
-	font-size: var(--canon-text-body);
-	font-weight: var(--canon-weight-semibold);
-	cursor: grab;
-	touch-action: none;
-	user-select: none;
-
-	&::before,
-	&::after {
-		--dt-fillet:
-			transparent 11.75px, var(--dt-rule) 12.25px,
-			var(--dt-rule) calc(11.75px + var(--dt-rule-width)),
-			var(--dt-tab-fill, var(--canon-background))
-				calc(12.25px + var(--dt-rule-width));
-
-		content: "";
-		position: absolute;
-		inset-inline-end: 0;
-		inline-size: calc(12px + var(--dt-rule-width));
-		// also covers the border under the fillet
-		block-size: calc(12px + 2 * var(--dt-rule-width));
-	}
-
-	&::before {
-		inset-block-end: calc(100% - var(--dt-rule-width));
-		background: radial-gradient(circle at 0 0, var(--dt-fillet));
-	}
-
-	&::after {
-		inset-block-start: calc(100% - var(--dt-rule-width));
-		background: radial-gradient(circle at 0 100%, var(--dt-fillet));
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--canon-primary);
-		outline-offset: -4px;
-	}
-
-	.dt-frame.is-dragging & {
-		cursor: grabbing;
-	}
-}
-
 // covers the closed band, under the tab; the drawer's rule stays visible
 .dt-tape {
 	position: absolute;
@@ -973,28 +919,6 @@ body {
 	display: none;
 }
 
-.dt-tab-icon {
-	display: flex;
-	flex: none;
-	color: var(--canon-primary);
-
-	svg {
-		width: 20px;
-		height: 20px;
-		stroke-width: 2.25;
-	}
-}
-
-// baseline faces the window edge, as on iOS
-.dt-tab-name {
-	min-block-size: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	writing-mode: vertical-rl;
-}
-
-// the tab reads it in px while dragging
 @property --dt-drawer-open {
 	syntax: "<length>";
 	inherits: true;
@@ -1082,48 +1006,6 @@ body {
 	// the bar's description is hidden here; the current row shows it
 	.dt-nav-detail {
 		display: block;
-	}
-
-	.dt-tab {
-		inset-block: 100% auto;
-		inset-inline: auto 16px;
-		flex-direction: row;
-		inline-size: auto;
-		max-inline-size: 60%;
-		block-size: 44px;
-		max-block-size: none;
-		padding: 0 14px 0 12px;
-		border: var(--dt-rule-width) solid var(--dt-rule);
-		border-block-start: 0;
-		border-radius: 0 0 16px 16px;
-
-		&::before,
-		&::after {
-			inset-block: 0 auto;
-			inline-size: calc(12px + 2 * var(--dt-rule-width));
-			block-size: calc(12px + var(--dt-rule-width));
-		}
-
-		&::before {
-			inset-inline: auto calc(100% - var(--dt-rule-width));
-			background: radial-gradient(
-				circle at 0 100%,
-				var(--dt-fillet)
-			);
-		}
-
-		&::after {
-			inset-inline: calc(100% - var(--dt-rule-width)) auto;
-			background: radial-gradient(
-				circle at 100% 100%,
-				var(--dt-fillet)
-			);
-		}
-	}
-
-	.dt-tab-name {
-		min-inline-size: 0;
-		writing-mode: horizontal-tb;
 	}
 
 	.dt-tape {
@@ -1587,7 +1469,7 @@ body {
 	text-align: center;
 }
 
-// design.md §10 action bar
+// design.md Â§10 action bar
 .dt-flow {
 	display: flex;
 	min-height: crayon.size(12);

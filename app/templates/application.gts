@@ -8,7 +8,7 @@ import { pageTitle } from 'ember-page-title';
 import CanonButton from 'delphicanon/components/canon-button';
 import CanonToast from 'delphicanon/components/canon-toast';
 import AppSidebar from 'delphitools-v2/components/app-sidebar';
-import AppTab from 'delphitools-v2/components/app-tab';
+import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import ColourNotationSelector from 'delphitools-v2/components/colour-notation-selector';
 import FlowState from 'delphitools-v2/components/flow-state';
@@ -104,11 +104,18 @@ export default class ApplicationTemplate extends Component {
 					<AppSidebar />
 				</div>
 				<div class="dt-sheet">
-					<AppTab
-						@title={{this.page.title}}
-						@icon={{this.page.icon}}
-					/>
 					<header class="dt-bar">
+						<button
+							type="button"
+							class="dt-bar-home dt-bar-menu"
+							aria-label="Menu"
+							title="Menu"
+							aria-expanded={{if this.sidebar.open "true" "false"}}
+							aria-controls="dt-drawer"
+							{{on "click" this.sidebar.toggle}}
+						>
+							<IconSvg @name="menu" />
+						</button>
 						{{#unless this.isHome}}
 							<LinkTo
 								@route="index"

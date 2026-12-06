@@ -281,26 +281,4 @@ const still = await axes();
 await sleep(5500);
 check('and drifts after 4 s idle', still !== '' && (await axes()) !== still);
 
-// expanded, the folder tab takes the picture's colour
-const tabFill = () =>
-	page.evaluate(() => ({
-		tab: getComputedStyle(document.querySelector('.dt-tab')).backgroundColor,
-		picture: getComputedStyle(
-			document.querySelector('.colour-atlas .canon-canvas-content'),
-		).backgroundColor,
-		sheet: getComputedStyle(document.querySelector('.dt-sheet')).backgroundColor,
-	}));
-await page.setViewport({ width: 2200, height: 1100 });
-await page.evaluate(() =>
-	localStorage.setItem('dt-canon-expanded', JSON.stringify(['colour-atlas'])),
-);
-await visit(page, '/tools/colour-atlas');
-let fill = await tabFill();
-check('expanded, the tab matches the picture', fill.tab === fill.picture, `${fill.tab} ${fill.picture}`);
-await page.evaluate(() => localStorage.setItem('dt-canon-expanded', '[]'));
-await visit(page, '/tools/colour-atlas');
-fill = await tabFill();
-check('in the column, the tab matches the sheet', fill.tab === fill.sheet, `${fill.tab} ${fill.sheet}`);
-await page.setViewport({ width: 1400, height: 1000 });
-
 await finish(browser);
