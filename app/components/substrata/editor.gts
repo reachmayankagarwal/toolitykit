@@ -1,4 +1,6 @@
 import Component from '@glimmer/component';
+import { service } from '@ember/service';
+import type RouterService from '@ember/routing/router-service';
 import { tracked } from '@glimmer/tracking';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
@@ -77,6 +79,12 @@ const OMNIBAR_FULL = length(EDITOR_TOOLS.length + PANEL_DEFS.length + 1, 1);
 const TRAY_SHARE = { short: 0.42, tall: 0.75, full: 1 } as const;
 
 export default class SubstrataEditor extends Component {
+	@service declare router: RouterService;
+
+	goHome = () => {
+		void this.router.transitionTo('index');
+	};
+
 	@tracked width = 1400;
 	@tracked height = 1000;
 
@@ -495,6 +503,11 @@ export default class SubstrataEditor extends Component {
 					@small={{true}}
 				>
 					<Cell
+						@label="Home"
+						@icon="home"
+						@onClick={{this.goHome}}
+					/>
+					<Cell
 						@label="Menu"
 						@icon="menu"
 						@selected={{editorUi.pageOpen}}
@@ -587,6 +600,11 @@ export default class SubstrataEditor extends Component {
 			{{else}}
 				<div class="sub-ed-column">
 					<Cells class="sub-ed-stack">
+						<Cell
+							@label="Home"
+							@icon="home"
+							@onClick={{this.goHome}}
+						/>
 						<Cell
 							@label="Menu"
 							@icon="menu"
